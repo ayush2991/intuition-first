@@ -76,8 +76,8 @@
 
       if (readoutLast) {
         readoutLast.innerHTML = outcome === 'H' ?
-          '<span style="color:var(--color-time); font-weight:700;">Heads (H)</span>' :
-          '<span style="color:var(--color-space); font-weight:700;">Tails (T)</span>';
+          '<span class="text-time font-bold">Heads (H)</span>' :
+          '<span class="text-space font-bold">Tails (T)</span>';
       }
       if (readoutSurprise) {
         readoutSurprise.innerText = surprise.toFixed(3) + ' nats';
@@ -524,11 +524,11 @@
 
       if (readoutStatus) {
         if (Math.abs(pVal - 0.5) < 0.04) {
-          readoutStatus.innerHTML = '<strong style="color:var(--color-time);">Maximum Uncertainty (Fair Odds: ln 2 ≈ 0.693 nats)</strong>';
+          readoutStatus.innerHTML = '<strong class="text-time">Maximum Uncertainty (Fair Odds: ln 2 ≈ 0.693 nats)</strong>';
         } else if (pVal <= 0.05 || pVal >= 0.95) {
-          readoutStatus.innerHTML = '<strong style="color:var(--color-emerald);">Low Uncertainty (Predictable)</strong>';
+          readoutStatus.innerHTML = '<strong class="text-emerald">Low Uncertainty (Predictable)</strong>';
         } else {
-          readoutStatus.innerHTML = '<strong style="color:var(--text-secondary);">Moderate Uncertainty</strong>';
+          readoutStatus.innerHTML = '<strong class="text-secondary">Moderate Uncertainty</strong>';
         }
       }
 
@@ -772,10 +772,10 @@
     var currentItem = 'book'; // 'book' or 'pan'
 
     var locations = [
-      { id: 'bookshelf', name: 'Bookshelf',  code: 'S1', color: '#0969da', p: 0.25 },
-      { id: 'sofa',      name: 'Under Sofa', code: 'S2', color: '#d95d18', p: 0.25 },
-      { id: 'kitchen',   name: 'Kitchen',    code: 'S3', color: '#0f766e', p: 0.25 },
-      { id: 'bathroom',  name: 'Bathroom',   code: 'S4', color: '#6e40c9', p: 0.25 }
+      { id: 'bookshelf', name: 'Bookshelf',  code: 'S1', colorKey: 'timeColor',      colorClass: 'text-time',      p: 0.25 },
+      { id: 'sofa',      name: 'Under Sofa', code: 'S2', colorKey: 'spaceColor',     colorClass: 'text-space',     p: 0.25 },
+      { id: 'kitchen',   name: 'Kitchen',    code: 'S3', colorKey: 'emeraldColor',   colorClass: 'text-emerald',   p: 0.25 },
+      { id: 'bathroom',  name: 'Bathroom',   code: 'S4', colorKey: 'invariantColor', colorClass: 'text-invariant', p: 0.25 }
     ];
 
     function calcTotalEntropyNats() {
@@ -829,13 +829,13 @@
 
       if (readoutStatus) {
         if (Math.abs(hNats - maxNats) < 0.02) {
-          readoutStatus.innerHTML = '<strong style="color:var(--color-time);">Uniform distribution maximizes entropy across the house (ln 4 ≈ 1.386 nats)</strong>';
+          readoutStatus.innerHTML = '<strong class="text-time">Uniform distribution maximizes entropy across the house (ln 4 ≈ 1.386 nats)</strong>';
         } else if (hNats < 0.05) {
-          readoutStatus.innerHTML = '<strong style="color:var(--color-emerald);">Zero Uncertainty (Certain location: H ≈ 0 nats)</strong>';
+          readoutStatus.innerHTML = '<strong class="text-emerald">Zero Uncertainty (Certain location: H ≈ 0 nats)</strong>';
         } else if (hNats < 0.45) {
-          readoutStatus.innerHTML = '<strong style="color:var(--color-time);">Low Uncertainty (Orderly environment)</strong>';
+          readoutStatus.innerHTML = '<strong class="text-time">Low Uncertainty (Orderly environment)</strong>';
         } else {
-          readoutStatus.innerHTML = '<strong style="color:var(--text-secondary);">Moderate Uncertainty (Dispersed search)</strong>';
+          readoutStatus.innerHTML = '<strong class="text-secondary">Moderate Uncertainty (Dispersed search)</strong>';
         }
       }
 
@@ -851,19 +851,19 @@
           termSums.push(contrib);
 
           terms.push(
-            '<span style="color:' + locItem.color + '; font-weight:600;" title="' + locItem.name + ' (' + locItem.code + '): p=' + pVal.toFixed(2) + ', S=' + sVal.toFixed(2) + ' nats">' +
+            '<span class="' + locItem.colorClass + ' font-semibold" title="' + locItem.name + ' (' + locItem.code + '): p=' + pVal.toFixed(2) + ', S=' + sVal.toFixed(2) + ' nats">' +
             '(' + pVal.toFixed(2) + '×' + sVal.toFixed(2) + ')' +
             '</span>'
           );
         }
 
         var sumParts = termSums.map(function (v, idx) {
-          return '<span style="color:' + locations[idx].color + '; font-weight:600;">' + v.toFixed(3) + '</span>';
+          return '<span class="' + locations[idx].colorClass + ' font-semibold">' + v.toFixed(3) + '</span>';
         });
 
         readoutDecomp.innerHTML =
           '<div><em>H</em>(<em>X</em>) = ' + terms.join(' + ') + '</div>' +
-          '<div style="margin-top: 0.25rem;">= ' + sumParts.join(' + ') + ' = <strong style="color:var(--color-time);">' + hNats.toFixed(3) + ' nats</strong></div>';
+          '<div class="decomp-line">= ' + sumParts.join(' + ') + ' = <strong class="text-time">' + hNats.toFixed(3) + ' nats</strong></div>';
       }
 
       if (!sliderList) return;
@@ -878,20 +878,11 @@
 
           var row = document.createElement('div');
           row.className = 'household-room-row';
-          row.style.display = 'flex';
-          row.style.alignItems = 'center';
-          row.style.gap = '0.75rem';
-          row.style.margin = '0.45rem 0';
 
           var label = document.createElement('span');
           label.className = 'household-room-label';
-          label.style.minWidth = '120px';
-          label.style.fontSize = '0.85rem';
-          label.style.display = 'flex';
-          label.style.alignItems = 'center';
-          label.style.gap = '0.4rem';
-          label.innerHTML = '<span style="display:inline-block; width:18px; font-weight:700; color:' + loc.color + ';">' + loc.code + '</span>' +
-                            '<span style="color:var(--text-primary); font-weight:550;">' + loc.name + '</span>';
+          label.innerHTML = '<span class="household-room-code ' + loc.colorClass + '">' + loc.code + '</span>' +
+                            '<span class="household-room-name">' + loc.name + '</span>';
 
           var slider = document.createElement('input');
           slider.type = 'range';
@@ -899,24 +890,13 @@
           slider.min = '1';
           slider.max = '99';
           slider.value = Math.round(p * 100);
-          slider.style.flex = '1';
 
           var valBadge = document.createElement('span');
-          valBadge.className = 'household-room-val';
-          valBadge.style.minWidth = '65px';
-          valBadge.style.textAlign = 'right';
-          valBadge.style.fontFamily = 'var(--font-mono)';
-          valBadge.style.fontSize = '0.82rem';
-          valBadge.style.fontWeight = '600';
-          valBadge.style.color = loc.color;
+          valBadge.className = 'household-room-val ' + loc.colorClass;
           valBadge.innerText = (p * 100).toFixed(1) + '%';
 
           var contribBadge = document.createElement('span');
-          contribBadge.style.minWidth = '85px';
-          contribBadge.style.textAlign = 'right';
-          contribBadge.style.fontFamily = 'var(--font-mono)';
-          contribBadge.style.fontSize = '0.78rem';
-          contribBadge.style.color = 'var(--text-muted)';
+          contribBadge.className = 'household-room-contrib';
           contribBadge.title = 'State contribution: p × S(p)';
           contribBadge.innerText = '+' + contribution.toFixed(3) + ' n';
 
@@ -974,6 +954,7 @@
 
       for (var i = 0; i < numBays; i++) {
         var loc = locations[i];
+        var locColor = c[loc.colorKey] || c.timeColor;
         var p = loc.p;
         var s = p > 0.00001 ? -Math.log(p) : 0;
         var contribution = p * s;
@@ -984,26 +965,26 @@
         var barY = oy - barHeight;
 
         // Draw Pillar Background track
-        ctx.fillStyle = c.isLight ? 'rgba(15, 23, 42, 0.03)' : 'rgba(255, 255, 255, 0.03)';
+        ctx.fillStyle = c.gridLine;
         ctx.fillRect(barLeftX - 4, padTop, barW + 8, plotH);
 
         // Draw Probability Bar
-        ctx.fillStyle = loc.color;
+        ctx.fillStyle = locColor;
         ctx.fillRect(barLeftX, barY, barW, barHeight);
 
         // State Code Indicator above bar
         var badgeY = Math.max(padTop + 14, barY - 14);
         drawLabelPill(ctx, (p * 100).toFixed(1) + '%', barCenterX, badgeY, {
-          textColor: loc.color,
+          textColor: locColor,
           bgColor: c.pillBg,
-          borderColor: loc.color,
+          borderColor: locColor,
           font: 'bold 10px "JetBrains Mono", monospace'
         });
 
         // Location text below axis
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
-        ctx.fillStyle = loc.color;
+        ctx.fillStyle = locColor;
         ctx.font = 'bold 11px "JetBrains Mono", monospace';
         ctx.fillText(loc.code, barCenterX, oy + 8);
 
@@ -1013,7 +994,7 @@
 
         // Surprise callouts inside/above bar
         if (barHeight > 42) {
-          ctx.fillStyle = '#ffffff';
+          ctx.fillStyle = c.dotCenter;
           ctx.font = 'bold 9px "JetBrains Mono", monospace';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';

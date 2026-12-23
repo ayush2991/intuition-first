@@ -1826,7 +1826,7 @@
       }
       if (readoutSubEinstein) {
         if (altitudeKm <= 0.05) {
-          readoutSubEinstein.innerHTML = '<strong style="color:var(--color-emerald)">Survived to Surface!</strong> Clock at 1.49 µs (< 2.2 µs limit).';
+          readoutSubEinstein.innerHTML = '<strong class="text-emerald">Survived to Surface!</strong> Clock at 1.49 µs (< 2.2 µs limit).';
         } else {
           var remEinstein = Math.max(0, 2.2 - einsteinMicrosec);
           readoutSubEinstein.innerText = 'Ticks 22.4× slower: ' + remEinstein.toFixed(2) + ' µs lifespan remaining.';
@@ -1843,7 +1843,7 @@
       }
       if (readoutSubNewton) {
         if (isNewtDead) {
-          readoutSubNewton.innerHTML = '💥 <strong style="color:var(--color-danger)">Decayed at 660 m</strong> into electron + neutrinos (e⁻ + ν).';
+          readoutSubNewton.innerHTML = '💥 <strong class="text-danger">Decayed at 660 m</strong> into electron + neutrinos (e⁻ + ν).';
         } else {
           var remNewt = Math.max(0, 2.2 - newtMicrosec);
           readoutSubNewton.innerText = 'Ticks at 100% rate: ' + remNewt.toFixed(2) + ' µs lifespan remaining.';
@@ -1857,9 +1857,9 @@
         } else if (!isNewtDead) {
           readoutStatus.innerHTML = 'Descending together: classical clock ticks 22.4× faster than the dilated relativistic clock.';
         } else if (altitudeKm > 0.05) {
-          readoutStatus.innerHTML = '<span style="color:var(--color-danger)">💥 Classical muon decayed at 660 m into electron + neutrinos!</span> <span style="color:var(--color-time)">Relativistic muon continues plunging toward Earth.</span>';
+          readoutStatus.innerHTML = '<span class="text-danger">💥 Classical muon decayed at 660 m into electron + neutrinos!</span> <span class="text-time">Relativistic muon continues plunging toward Earth.</span>';
         } else {
-          readoutStatus.innerHTML = '<span style="color:var(--color-emerald)">Real-world proof: Relativistic muon detected on Earth with 0.71 µs of life to spare!</span>';
+          readoutStatus.innerHTML = '<span class="text-emerald">Real-world proof: Relativistic muon detected on Earth with 0.71 µs of life to spare!</span>';
         }
       }
 

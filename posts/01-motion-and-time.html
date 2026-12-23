@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Borrowed Seconds: The Geometry of Moving Through Time · Intuition First</title>
+    <link rel="stylesheet" href="../css/tokens.css" />
     <link rel="stylesheet" href="../css/style.css" />
     <meta
       name="description"
@@ -161,20 +162,9 @@
           </div>
           <!-- Controls -->
           <div
-            class="artifact-controls"
-            style="
-              padding: 1rem 1.25rem;
-              display: flex;
-              flex-direction: column;
-              gap: 0.85rem;
-            "
+            class="artifact-controls artifact-controls-compact"
           >
-            <div
-              style="
-                display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-                gap: 1rem;
-              "
+            <div class="control-grid-2"
             >
               <div class="control-item">
                 <div class="control-header">
@@ -203,15 +193,7 @@
                 />
               </div>
             </div>
-            <div
-              style="
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: space-between;
-                align-items: center;
-                gap: 0.75rem;
-                padding-top: 0.75rem;
-              "
+            <div class="toolbar-actions"
             >
               <div class="preset-chips">
                 <button class="chip-btn chip-angle" data-angle="0">
@@ -225,7 +207,7 @@
                   90° (East)
                 </button>
               </div>
-              <div class="toolbar-bottom" style="padding: 0">
+              <div class="toolbar-bottom toolbar-bottom-flush">
                 <button class="btn-primary btn-play">
                   <span>▶</span><span>Auto Play</span>
                 </button>
@@ -244,14 +226,14 @@
         <p>
           • <strong>Speed Eastward (x₁):</strong> Scales with the sine of the
           angle:<br />
-          <span class="math-badge" style="display: inline-block; margin: 4px 0"
+          <span class="math-badge math-badge-block"
             >V_East = V × sin(60°) = 60 × (√3 / 2) ≈ 60 × 0.866 ≈ 52 mph</span
           >
         </p>
         <p>
           • <strong>Speed Northward (x₂):</strong> Scales with the cosine of the
           angle:<br />
-          <span class="math-badge" style="display: inline-block; margin: 4px 0"
+          <span class="math-badge math-badge-block"
             >V_North = V × cos(60°) = 60 × 0.5 = 30 mph</span
           >
         </p>
@@ -382,29 +364,19 @@
           <div class="artifact-controls controls-strip">
             <!-- Inline clock: label + reading on one line -->
             <div
-              class="clock-card cyan"
-              style="
-                margin: 0;
-                padding: 0.4rem 0.75rem;
-                display: flex;
-                align-items: center;
-                gap: 0.65rem;
-                white-space: nowrap;
-                flex-shrink: 0;
-              "
+              class="clock-card cyan clock-card-inline"
             >
-              <span class="clock-label" style="font-size: 0.68rem"
+              <span class="clock-label text-micro"
                 >Personal Wristwatch</span
               >
               <span
-                class="clock-time clock-val"
-                style="font-size: 1.1rem; line-height: 1"
+                class="clock-time clock-val clock-time-strip"
                 >3.50 <span>s</span></span
               >
               <span class="clock-badge">100% Rate</span>
             </div>
             <!-- Slider -->
-            <div class="control-item" style="flex: 1; min-width: 160px">
+            <div class="control-item flex-1">
               <div class="control-header">
                 <span>Scrub Passage of Time</span>
                 <span class="control-val cyan val-time-label">3.50 s</span>
@@ -418,7 +390,7 @@
               />
             </div>
             <!-- Play button -->
-            <button class="btn-primary btn-play" style="flex-shrink: 0">
+            <button class="btn-primary btn-play flex-shrink-0">
               <span>▶</span><span>Auto Play</span>
             </button>
           </div>
@@ -475,7 +447,7 @@
               </div>
             </div>
           </div>
-          <div class="canvas-viewport" style="padding: 1rem">
+          <div class="canvas-viewport canvas-viewport-padded">
             <div class="expanding-circles-grid">
               <canvas class="motion-panel" data-t="0"></canvas>
               <canvas class="motion-panel" data-t="1"></canvas>
@@ -537,20 +509,9 @@
           </div>
           <!-- Controls -->
           <div
-            class="artifact-controls"
-            style="
-              padding: 1rem 1.25rem;
-              display: flex;
-              flex-direction: column;
-              gap: 0.85rem;
-            "
+            class="artifact-controls artifact-controls-compact"
           >
-            <div
-              style="
-                display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-                gap: 1rem;
-              "
+            <div class="control-grid-2"
             >
               <div class="control-item">
                 <div class="control-header">
@@ -579,16 +540,7 @@
                 />
               </div>
             </div>
-            <div
-              style="
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: space-between;
-                align-items: center;
-                gap: 0.75rem;
-                border-top: 1px solid var(--border-subtle);
-                padding-top: 0.75rem;
-              "
+            <div class="toolbar-bottom"
             >
               <div class="preset-chips">
                 <button class="chip-btn chip-preset-tradeoff" data-val="0">
@@ -607,7 +559,7 @@
                   100% Speed
                 </button>
               </div>
-              <div class="toolbar-bottom" style="padding: 0">
+              <div class="toolbar-bottom toolbar-bottom-flush">
                 <button class="btn-primary btn-play">
                   <span>▶</span><span>Auto Play</span>
                 </button>
@@ -706,15 +658,9 @@
             <canvas></canvas>
           </div>
           <div
-            class="twin-clocks-panel"
-            style="
-              margin: 0;
-              border-top: none;
-              border-bottom: 1px solid var(--border-subtle);
-              background: var(--bg-card-subtle);
-            "
+            class="twin-clocks-panel artifact-controls-top-bar"
           >
-            <div class="clock-card cyan" style="margin: 0">
+            <div class="clock-card cyan control-item-flush">
               <div class="clock-meta">
                 <span class="clock-label">Earth Stopwatch (t)</span>
                 <span class="clock-badge">100% Rate</span>
@@ -724,14 +670,13 @@
                 At rest on Earth: 100% of cosmic speed is directed through time.
               </p>
             </div>
-            <div class="clock-card amber" style="margin: 0">
+            <div class="clock-card amber control-item-flush">
               <div class="clock-meta">
                 <span class="clock-label">Traveler Wristwatch (τ)</span>
                 <span class="clock-badge clock-rocket-rate">50.0% Rate</span>
               </div>
               <div
-                class="clock-time clock-rocket"
-                style="color: var(--color-space)"
+                class="clock-time clock-rocket text-space"
               >
                 3.00 <span>s</span>
               </div>
@@ -741,20 +686,9 @@
             </div>
           </div>
           <div
-            class="artifact-controls"
-            style="
-              padding: 1rem 1.25rem;
-              display: flex;
-              flex-direction: column;
-              gap: 0.85rem;
-            "
+            class="artifact-controls artifact-controls-compact"
           >
-            <div
-              style="
-                display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-                gap: 1rem;
-              "
+            <div class="control-grid-2"
             >
               <div class="control-item">
                 <div class="control-header">
@@ -785,16 +719,7 @@
                 />
               </div>
             </div>
-            <div
-              style="
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: space-between;
-                align-items: center;
-                gap: 0.75rem;
-                border-top: 1px solid var(--border-subtle);
-                padding-top: 0.75rem;
-              "
+            <div class="toolbar-bottom"
             >
               <div class="preset-chips">
                 <button class="chip-btn chip-preset" data-val="0">
@@ -810,7 +735,7 @@
                   0.995 c (Muon)
                 </button>
               </div>
-              <div class="toolbar-bottom" style="padding: 0">
+              <div class="toolbar-bottom toolbar-bottom-flush">
                 <button class="btn-primary btn-play">
                   <span>▶</span><span>Auto Play</span>
                 </button>
@@ -917,7 +842,7 @@
             </div>
             <div class="split-controls-col">
               <div>
-                <div class="clock-card cyan" style="margin-bottom: 0.6rem">
+                <div class="clock-card cyan clock-card-spaced">
                   <div class="clock-meta">
                     <span class="clock-label">Earth Stopwatch (At Rest)</span>
                     <span class="clock-badge">Baseline</span>
@@ -928,23 +853,17 @@
                   </p>
                 </div>
                 <div
-                  class="clock-card card-particle"
-                  style="
-                    border-left: 3px solid var(--color-photon);
-                    margin-bottom: 0.85rem;
-                  "
+                  class="clock-card card-particle photon clock-card-spaced"
                 >
                   <div class="clock-meta">
                     <span
-                      class="clock-label particle-card-label"
-                      style="color: var(--color-photon)"
+                      class="clock-label particle-card-label text-photon"
                       >Traveler / Particle Watch</span
                     >
                     <span class="clock-badge particle-card-badge">Status</span>
                   </div>
                   <div
-                    class="clock-time clock-photon"
-                    style="color: var(--color-photon)"
+                    class="clock-time clock-photon text-photon"
                   >
                     0.000 <span>s</span>
                   </div>
@@ -957,13 +876,7 @@
                     <span>Select Particle / Observer</span>
                   </div>
                   <div
-                    class="preset-chips"
-                    style="
-                      margin-top: 0.4rem;
-                      display: flex;
-                      flex-direction: column;
-                      gap: 0.4rem;
-                    "
+                    class="preset-chips preset-chips-col"
                   >
                     <button class="chip-btn mode-btn" data-mode="rest">
                       1. Observer at Rest (v = 0)
@@ -977,8 +890,8 @@
                   </div>
                 </div>
               </div>
-              <div class="toolbar-bottom" style="padding-top: 0.75rem">
-                <div class="math-badge" style="width: 100%; text-align: center">
+              <div class="toolbar-bottom">
+                <div class="math-badge math-badge-full">
                   v_space = <strong>c</strong> ⟹ v_time = <strong>0</strong>
                 </div>
               </div>
@@ -1127,7 +1040,7 @@
             </div>
             <div class="split-controls-col">
               <div>
-                <div class="clock-card cyan" style="margin-bottom: 0.65rem">
+                <div class="clock-card cyan control-item-spaced">
                   <div class="clock-meta">
                     <span class="clock-label"
                       >Einsteinian Muon (v = 0.999c)</span
@@ -1137,8 +1050,7 @@
                     >
                   </div>
                   <div
-                    class="clock-time readout-muon-clock-einstein"
-                    style="font-size: 1.45rem; color: var(--color-time)"
+                    class="clock-time readout-muon-clock-einstein clock-time-sm text-time"
                   >
                     0.00 <span>µs</span>
                   </div>
@@ -1146,7 +1058,7 @@
                     Ticks 22.4× slower: reaches sea level in only 1.49 µs.
                   </p>
                 </div>
-                <div class="clock-card danger" style="margin-bottom: 0.75rem">
+                <div class="clock-card danger control-item-spaced">
                   <div class="clock-meta">
                     <span class="clock-label">Newtonian Muon (Classical)</span>
                     <span class="clock-badge badge-newton-rate"
@@ -1154,8 +1066,7 @@
                     >
                   </div>
                   <div
-                    class="clock-time readout-muon-clock-newton"
-                    style="font-size: 1.45rem; color: var(--color-danger)"
+                    class="clock-time readout-muon-clock-newton clock-time-sm text-danger"
                   >
                     0.00 <span>µs</span>
                   </div>
@@ -1163,7 +1074,7 @@
                     Ticks at 100% rate: decays after only 660 m (2.2 µs).
                   </p>
                 </div>
-                <div class="control-item" style="margin-bottom: 0.75rem">
+                <div class="control-item control-item-spaced">
                   <div class="control-header">
                     <span>Muon Descent Altitude</span>
                     <span class="control-val amber readout-muon-alt"
@@ -1179,15 +1090,7 @@
                     value="10"
                   />
                 </div>
-                <div
-                  style="
-                    display: flex;
-                    flex-wrap: wrap;
-                    justify-content: space-between;
-                    align-items: center;
-                    gap: 0.5rem;
-                    margin-bottom: 0.5rem;
-                  "
+                <div class="toolbar-actions"
                 >
                   <div class="preset-chips">
                     <button
@@ -1205,16 +1108,14 @@
                   </div>
                   <button
                     class="btn-primary btn-play-muon"
-                    style="padding: 0.45rem 0.85rem; font-size: 0.8rem"
                   >
                     <span>▶</span><span>Auto Play</span>
                   </button>
                 </div>
               </div>
-              <div class="toolbar-bottom" style="padding-top: 0.5rem">
+              <div class="toolbar-bottom">
                 <div
-                  class="math-badge readout-muon-status"
-                  style="width: 100%; text-align: center"
+                  class="math-badge readout-muon-status math-badge-full"
                 >
                   Both muons created 10 km up. Drag slider or click Auto Play to
                   start descent.
@@ -1314,7 +1215,7 @@
             </div>
             <div class="split-controls-col">
               <div>
-                <div class="control-item" style="margin-bottom: 0.85rem">
+                <div class="control-item control-item-spaced">
                   <div class="control-header">
                     <span>Total Speed Across Space (v_space)</span>
                     <span class="control-val amber readout-vspace"
@@ -1328,7 +1229,7 @@
                     max="990"
                     value="800"
                   />
-                  <div class="preset-chips" style="margin-top: 0.4rem">
+                  <div class="preset-chips preset-chips-spaced">
                     <button class="chip-btn chip-speed" data-speed="0">
                       At Rest
                     </button>
@@ -1349,7 +1250,7 @@
                     </button>
                   </div>
                 </div>
-                <div class="control-item" style="margin-bottom: 0.85rem">
+                <div class="control-item control-item-spaced">
                   <div class="control-header">
                     <span>Spatial Heading on Floor (v_x1 vs v_x2)</span>
                     <span class="control-val cyan val-heading-label"
@@ -1363,7 +1264,7 @@
                     max="360"
                     value="35"
                   />
-                  <div class="preset-chips" style="margin-top: 0.4rem">
+                  <div class="preset-chips preset-chips-spaced">
                     <button class="chip-btn chip-heading" data-heading="0">
                       East (0°)
                     </button>
@@ -1381,10 +1282,10 @@
                     </button>
                   </div>
                 </div>
-                <div class="control-item" style="margin-bottom: 0.85rem">
+                <div class="control-item control-item-spaced">
                   <div class="control-header">
                     <span>Camera Orbit (or Drag Directly on Canvas)</span>
-                    <span class="control-val" style="color: var(--text-muted)"
+                    <span class="control-val text-muted"
                       >3D View</span
                     >
                   </div>
@@ -1398,25 +1299,16 @@
                 </div>
               </div>
               <div
-                class="toolbar-bottom"
-                style="
-                  padding-top: 0.75rem;
-                  display: flex;
-                  flex-wrap: wrap;
-                  gap: 0.5rem;
-                  justify-content: space-between;
-                  align-items: center;
-                "
+                class="toolbar-bottom is-tight"
               >
                 <div class="math-badge">
                   v_time =
-                  <strong class="readout-vtime" style="color: var(--color-time)"
+                  <strong class="readout-vtime text-time"
                     >0.600 c</strong
                   >
                   | γ =
                   <strong
-                    class="readout-gamma"
-                    style="color: var(--text-primary)"
+                    class="readout-gamma text-primary"
                     >1.67</strong
                   >
                 </div>
@@ -1463,13 +1355,8 @@
         </p>
         <p>
           In
-          <a
+          <a class="text-link-accent"
             href="02-light-cone.html"
-            style="
-              color: var(--color-time);
-              font-weight: 600;
-              text-decoration: underline;
-            "
             >Part 2: The Boundaries of Causality: Inside the Cosmic Light Cone</a
           >, we will explore how to represent worldlines of objects in space
           time and the light cone in detail.
@@ -1551,7 +1438,7 @@
           <strong>Intuition First</strong> · An Explorable Science & Mathematics
           Series by Aayush Agarwal
         </p>
-        <p style="margin-top: 0.5rem">
+        <p class="footer-links">
           <a href="../index.html">Series Home</a> ·
           <a href="02-light-cone.html">Part 2: The Boundaries of Causality</a> ·
           <a

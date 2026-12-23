@@ -154,31 +154,31 @@
       if (readoutEquilibrium) readoutEquilibrium.textContent = eq.toFixed(0) + ' shares';
 
       if (readoutStatusBadge) {
+        readoutStatusBadge.classList.remove('is-space', 'is-emerald');
         if (state.year < 4) {
           readoutStatusBadge.textContent = 'Ramping Up (Transient)';
-          readoutStatusBadge.style.background = 'rgba(194, 65, 12, 0.12)';
-          readoutStatusBadge.style.color = 'var(--color-space)';
+          readoutStatusBadge.classList.add('is-space');
         } else {
           readoutStatusBadge.textContent = 'Steady-State Locked (2.5 × C)';
-          readoutStatusBadge.style.background = 'rgba(15, 118, 110, 0.12)';
-          readoutStatusBadge.style.color = 'var(--color-emerald)';
+          readoutStatusBadge.classList.add('is-emerald');
         }
       }
 
       if (cohortsContainer) {
+        var cohortDotClasses = ['is-time', 'is-space', 'is-invariant', 'is-photon', 'is-emerald', 'is-danger'];
         var html = '';
         if (res.breakdown.length === 0) {
-          html = '<div style="color: var(--text-muted); font-size: 0.85rem;">No active unvested grants.</div>';
+          html = '<div class="grant-empty">No active unvested grants.</div>';
         } else {
           for (var i = 0; i < res.breakdown.length; i++) {
             var item = res.breakdown[i];
             var pct = Math.round(item.weight * 100);
-            var color = cohortPalette[(item.grantYear - 1) % cohortPalette.length];
-            html += '<div style="display: flex; justify-content: space-between; align-items: center; padding: 0.3rem 0; border-bottom: 1px dashed var(--border-subtle); font-size: 0.85rem;">' +
-              '<span style="display: flex; align-items: center; gap: 0.45rem;">' +
-              '<span style="display:inline-block; width:9px; height:9px; border-radius:50%; background-color:' + color + ';"></span>' +
-              '<strong>Grant A(' + item.grantYear + ')</strong> <span style="color: var(--text-muted);">(' + pct + '% unvested)</span></span>' +
-              '<span style="font-family: var(--font-mono); font-weight: 600;">' + item.shares.toFixed(0) + ' sh</span>' +
+            var dotClass = cohortDotClasses[(item.grantYear - 1) % cohortDotClasses.length];
+            html += '<div class="grant-ledger-row">' +
+              '<span class="grant-ledger-label">' +
+              '<span class="grant-ledger-dot ' + dotClass + '"></span>' +
+              '<strong>Grant A(' + item.grantYear + ')</strong> <span class="text-muted">(' + pct + '% unvested)</span></span>' +
+              '<span class="grant-ledger-shares">' + item.shares.toFixed(0) + ' sh</span>' +
               '</div>';
           }
         }

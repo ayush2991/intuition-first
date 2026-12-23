@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Cost of False Beliefs: Understanding Cross-Entropy · Intuition First</title>
+  <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/style.css">
   <meta name="description"
     content="What happens when your model of the world disagrees with reality? Discover the intuitive geometry of surprise penalties and why cross-entropy guides modern artificial intelligence.">
@@ -75,7 +76,7 @@
         outcomes—Heads (<em>H</em>) or Tails (<em>T</em>). If <em>p</em> denotes the true probability of landing Heads,
         the probability distribution is completely described by:
       </p>
-      <p style="text-align: center; margin: 1.25rem 0; font-size: 1.1rem;">
+      <p class="prose-equation">
         <span class="math-badge">Pr(X = H) = p</span> &nbsp;&nbsp;&nbsp;&nbsp; and &nbsp;&nbsp;&nbsp;&nbsp; <span
           class="math-badge">Pr(X = T) = 1 − p</span>
       </p>
@@ -97,25 +98,25 @@
         </div>
       </div>
 
-      <div style="margin: 1.5rem 0; overflow-x: auto;">
-        <table style="width: 100%; max-width: 480px; margin: 0 auto; border-collapse: collapse; font-size: 0.95rem;">
+      <div class="data-table-wrap">
+        <table class="data-table data-table-sm">
           <thead>
-            <tr style="border-bottom: 2px solid var(--border-medium); background: var(--bg-card-subtle);">
-              <th style="padding: 0.65rem 1rem; text-align: left;">Outcome (<em>X</em>)</th>
-              <th style="padding: 0.65rem 1rem; text-align: center;">True Probability Pr(<em>X</em>)</th>
-              <th style="padding: 0.65rem 1rem; text-align: right;">Surprise <em>S</em>(<em>X</em>) [nats]</th>
+            <tr>
+              <th>Outcome (<em>X</em>)</th>
+              <th class="text-center">True Probability Pr(<em>X</em>)</th>
+              <th class="text-right">Surprise <em>S</em>(<em>X</em>) [nats]</th>
             </tr>
           </thead>
           <tbody>
-            <tr style="border-bottom: 1px solid var(--border-subtle);">
-              <td style="padding: 0.65rem 1rem; font-weight: 700;">Heads (<em>H</em>)</td>
-              <td style="padding: 0.65rem 1rem; text-align: center; color: var(--color-time); font-weight: 600;"><em>p</em></td>
-              <td style="padding: 0.65rem 1rem; text-align: right; font-weight: 600;">ln(1/<em>p</em>)</td>
+            <tr>
+              <td class="font-bold">Heads (<em>H</em>)</td>
+              <td class="text-center font-semibold text-time"><em>p</em></td>
+              <td class="text-right font-semibold">ln(1/<em>p</em>)</td>
             </tr>
-            <tr style="border-bottom: 1px solid var(--border-subtle);">
-              <td style="padding: 0.65rem 1rem; font-weight: 700;">Tails (<em>T</em>)</td>
-              <td style="padding: 0.65rem 1rem; text-align: center; color: var(--color-space); font-weight: 600;">1 − <em>p</em></td>
-              <td style="padding: 0.65rem 1rem; text-align: right; font-weight: 600;">ln(1/(1−<em>p</em>))</td>
+            <tr>
+              <td class="font-bold">Tails (<em>T</em>)</td>
+              <td class="text-center font-semibold text-space">1 − <em>p</em></td>
+              <td class="text-right font-semibold">ln(1/(1−<em>p</em>))</td>
             </tr>
           </tbody>
         </table>
@@ -142,40 +143,40 @@
         Across different values of <em>p</em>, entropy reflects the system's inherent unpredictability:
       </p>
 
-      <div style="margin: 1.5rem 0; overflow-x: auto;">
-        <table style="width: 100%; max-width: 500px; margin: 0 auto; border-collapse: collapse; font-size: 0.95rem;">
+      <div class="data-table-wrap">
+        <table class="data-table data-table-sm">
           <thead>
-            <tr style="border-bottom: 2px solid var(--border-medium); background: var(--bg-card-subtle);">
-              <th style="padding: 0.65rem 1rem; text-align: center;">Bias (<em>p</em>)</th>
-              <th style="padding: 0.65rem 1rem; text-align: center;">Entropy (nats)</th>
-              <th style="padding: 0.65rem 1rem; text-align: left;">System Character</th>
+            <tr>
+              <th class="text-center">Bias (<em>p</em>)</th>
+              <th class="text-center">Entropy (nats)</th>
+              <th>System Character</th>
             </tr>
           </thead>
           <tbody>
-            <tr style="border-bottom: 1px solid var(--border-subtle);">
-              <td style="padding: 0.65rem 1rem; text-align: center; font-weight: 700;">0.0</td>
-              <td style="padding: 0.65rem 1rem; text-align: center; color: var(--color-emerald); font-weight: 700;">0.000</td>
-              <td style="padding: 0.65rem 1rem; font-size: 0.88rem; color: var(--text-muted);">Certain Tails (Zero Surprise)</td>
+            <tr>
+              <td class="text-center font-bold">0.0</td>
+              <td class="text-center font-bold text-emerald">0.000</td>
+              <td class="cell-muted">Certain Tails (Zero Surprise)</td>
             </tr>
-            <tr style="border-bottom: 1px solid var(--border-subtle);">
-              <td style="padding: 0.65rem 1rem; text-align: center; font-weight: 700;">0.1</td>
-              <td style="padding: 0.65rem 1rem; text-align: center;">0.325</td>
-              <td style="padding: 0.65rem 1rem; font-size: 0.88rem; color: var(--text-muted);">Strongly Biased (Low Surprise)</td>
+            <tr>
+              <td class="text-center font-bold">0.1</td>
+              <td class="text-center">0.325</td>
+              <td class="cell-muted">Strongly Biased (Low Surprise)</td>
             </tr>
-            <tr style="border-bottom: 1px solid var(--border-subtle); background: rgba(9, 105, 218, 0.05);">
-              <td style="padding: 0.65rem 1rem; text-align: center; font-weight: 700; color: var(--color-time);">0.5</td>
-              <td style="padding: 0.65rem 1rem; text-align: center; font-weight: 700; color: var(--color-time);">0.693</td>
-              <td style="padding: 0.65rem 1rem; font-size: 0.88rem; font-weight: 700; color: var(--color-time);">Fair Coin (Peak Uncertainty)</td>
+            <tr class="row-highlight">
+              <td class="text-center font-bold text-time">0.5</td>
+              <td class="text-center font-bold text-time">0.693</td>
+              <td class="cell-muted font-bold text-time">Fair Coin (Peak Uncertainty)</td>
             </tr>
-            <tr style="border-bottom: 1px solid var(--border-subtle);">
-              <td style="padding: 0.65rem 1rem; text-align: center; font-weight: 700;">0.9</td>
-              <td style="padding: 0.65rem 1rem; text-align: center;">0.325</td>
-              <td style="padding: 0.65rem 1rem; font-size: 0.88rem; color: var(--text-muted);">Strongly Biased (Low Surprise)</td>
+            <tr>
+              <td class="text-center font-bold">0.9</td>
+              <td class="text-center">0.325</td>
+              <td class="cell-muted">Strongly Biased (Low Surprise)</td>
             </tr>
-            <tr style="border-bottom: 1px solid var(--border-subtle);">
-              <td style="padding: 0.65rem 1rem; text-align: center; font-weight: 700;">1.0</td>
-              <td style="padding: 0.65rem 1rem; text-align: center; color: var(--color-emerald); font-weight: 700;">0.000</td>
-              <td style="padding: 0.65rem 1rem; font-size: 0.88rem; color: var(--text-muted);">Certain Heads (Zero Surprise)</td>
+            <tr>
+              <td class="text-center font-bold">1.0</td>
+              <td class="text-center font-bold text-emerald">0.000</td>
+              <td class="cell-muted">Certain Heads (Zero Surprise)</td>
             </tr>
           </tbody>
         </table>
@@ -208,7 +209,7 @@
         Let us use <em>q</em> to denote your <strong>estimated belief</strong> that the coin will land Heads. When the coin
         lands Heads, you experience a surprise governed by what you expected:
       </p>
-      <p style="text-align: center; margin: 1.25rem 0; font-size: 1.1rem;">
+      <p class="prose-equation">
         <span class="math-badge">S(H) = ln( 1 / q ) = −ln( q )</span>
       </p>
       <p>
@@ -226,28 +227,28 @@
         <p>
           We believe the coin is perfectly balanced (50/50), yet the physical coin is heavily weighted toward Heads (90/10):
         </p>
-        <div style="margin: 0.75rem 0; overflow-x: auto;">
-          <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+        <div class="data-table-wrap">
+          <table class="data-table data-table-compact">
             <thead>
-              <tr style="border-bottom: 2px solid var(--border-medium);">
-                <th style="padding: 0.5rem; text-align: left;">Outcome</th>
-                <th style="padding: 0.5rem; text-align: center;">True Reality (<em>p</em>)</th>
-                <th style="padding: 0.5rem; text-align: center;">Our Belief (<em>q</em>)</th>
-                <th style="padding: 0.5rem; text-align: right;">Our Felt Surprise</th>
+              <tr>
+                <th>Outcome</th>
+                <th class="canvas-viewport-tight text-center">True Reality (<em>p</em>)</th>
+                <th class="canvas-viewport-tight text-center">Our Belief (<em>q</em>)</th>
+                <th class="text-right">Our Felt Surprise</th>
               </tr>
             </thead>
             <tbody>
-              <tr style="border-bottom: 1px solid var(--border-subtle);">
-                <td style="padding: 0.5rem; font-weight: 700;">Heads (<em>H</em>)</td>
-                <td style="padding: 0.5rem; text-align: center; color: var(--color-time); font-weight: 700;">0.9</td>
-                <td style="padding: 0.5rem; text-align: center;">0.5</td>
-                <td style="padding: 0.5rem; text-align: right; font-family: var(--font-mono);">ln(1/0.5) ≈ 0.693 nats</td>
+              <tr>
+                <td class="font-bold">Heads (<em>H</em>)</td>
+                <td class="text-center font-bold text-time">0.9</td>
+                <td class="canvas-viewport-tight text-center">0.5</td>
+                <td class="text-right text-mono">ln(1/0.5) ≈ 0.693 nats</td>
               </tr>
-              <tr style="border-bottom: 1px solid var(--border-subtle);">
-                <td style="padding: 0.5rem; font-weight: 700;">Tails (<em>T</em>)</td>
-                <td style="padding: 0.5rem; text-align: center; color: var(--color-space); font-weight: 700;">0.1</td>
-                <td style="padding: 0.5rem; text-align: center;">0.5</td>
-                <td style="padding: 0.5rem; text-align: right; font-family: var(--font-mono);">ln(1/0.5) ≈ 0.693 nats</td>
+              <tr>
+                <td class="font-bold">Tails (<em>T</em>)</td>
+                <td class="text-center font-bold text-space">0.1</td>
+                <td class="canvas-viewport-tight text-center">0.5</td>
+                <td class="text-right text-mono">ln(1/0.5) ≈ 0.693 nats</td>
               </tr>
             </tbody>
           </table>
@@ -277,33 +278,32 @@
           </div>
           <div class="split-controls-col">
             <div>
-              <div class="twin-clocks-grid"
-                style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 0.85rem;">
+              <div class="twin-clocks-grid readout-grid-2 is-tight">
                 <div class="clock-card cyan">
                   <div class="clock-meta">
                     <span class="clock-label">Theoretical Surprise</span>
                     <span class="clock-badge">H(P, Q)</span>
                   </div>
-                  <div class="clock-time readout-cross-entropy" style="font-size: 1.25rem; color:var(--color-time);">0.693 nats</div>
+                  <div class="clock-time readout-cross-entropy clock-time-sm text-time">0.693 nats</div>
                   <p class="clock-subtext">Expected surprise per flip.</p>
                 </div>
-                <div class="clock-card" style="border-left: 3px solid var(--color-emerald);">
+                <div class="clock-card emerald">
                   <div class="clock-meta">
-                    <span class="clock-label" style="color:var(--color-emerald);">Empirical Average</span>
+                    <span class="clock-label text-emerald">Empirical Average</span>
                     <span class="clock-badge readout-flip-count">0 flips</span>
                   </div>
-                  <div class="clock-time readout-empirical-surprise" style="font-size: 1.25rem; color:var(--color-emerald);">0.000 nats</div>
+                  <div class="clock-time readout-empirical-surprise clock-time-sm text-emerald">0.000 nats</div>
                   <p class="clock-subtext readout-last-flip-text">Awaiting first toss...</p>
                 </div>
               </div>
 
-              <div class="control-item" style="margin-bottom: 0.85rem;">
+              <div class="control-item control-item-spaced">
                 <div class="control-header">
                   <span>Our Belief for Heads: q = Pr_model(H)</span>
                   <span class="control-val cyan val-belief">0.50 (50%)</span>
                 </div>
                 <input type="range" class="range-slider slider-belief" min="1" max="99" value="50">
-                <div class="preset-chips" style="margin-top: 0.4rem;">
+                <div class="preset-chips preset-chips-spaced">
                   <button class="chip-btn chip-belief active" data-q="0.50">Prior: Fair (q=0.50)</button>
                   <button class="chip-btn chip-belief" data-q="0.80">5 Flips (q=0.80)</button>
                   <button class="chip-btn chip-belief" data-q="0.95">20 Flips (q=0.95)</button>
@@ -311,22 +311,22 @@
                 </div>
               </div>
 
-              <div class="control-item" style="margin-bottom: 0.85rem;">
+              <div class="control-item control-item-spaced">
                 <div class="control-header">
                   <span>True Physical Coin Bias: p = Pr_true(H)</span>
-                  <span class="control-val" style="color: var(--color-space);">0.90 (90%)</span>
+                  <span class="control-val text-space">0.90 (90%)</span>
                 </div>
-                <div style="font-size: 0.8rem; color: var(--text-muted); padding: 0.25rem 0;">
+                <div class="text-ui text-muted">
                   The coin is physically fixed at <span class="math-badge">p = 0.90</span>.
                 </div>
               </div>
             </div>
 
-            <div class="toolbar-bottom" style="padding-top: 0.75rem; display: flex; gap: 0.5rem;">
-              <button class="btn-primary btn-flip" style="flex: 1;">
+            <div class="toolbar-bottom is-tight">
+              <button class="btn-primary btn-flip flex-1">
                 <span>Flip Coin</span>
               </button>
-              <button class="btn-secondary btn-auto-flip" style="flex: 1;">
+              <button class="btn-secondary btn-auto-flip flex-1">
                 <span>▶</span><span>Auto Flip</span>
               </button>
             </div>
@@ -343,8 +343,8 @@
         We compute the expected value by weighting the surprise of each outcome by how often that outcome actually
         occurs:
       </p>
-      <p style="text-align: center; margin: 1.25rem 0; font-size: 1.15rem;">
-        <span class="math-badge" style="padding: 0.4rem 0.9rem;">
+      <p class="prose-equation">
+        <span class="math-badge">
           Average Surprise = Pr(<em>H</em>) · <em>S</em>(<em>H</em>) + Pr(<em>T</em>) · <em>S</em>(<em>T</em>)
         </span>
       </p>
@@ -357,7 +357,7 @@
         </div>
         <div class="formula-body">
           <em>H</em>(<em>P</em>, <em>Q</em>) = <em>p</em> · ln( 1 / <em>q</em> ) + (1 − <em>p</em>) · ln( 1 / (1 − <em>q</em>) )
-          <div style="margin-top: 0.5rem; color: var(--color-time); font-weight: 700;">
+          <div class="footer-links font-bold text-time">
             ⟹ <em>H</em>(<em>P</em>, <em>Q</em>) = − [ <em>p</em> · ln(<em>q</em>) + (1 − <em>p</em>) · ln(1 − <em>q</em>) ]
             &nbsp;[nats]
           </div>
@@ -478,7 +478,7 @@
         </div>
         <div class="formula-body">
           <em>H</em>(<em>P</em>, <em>Q</em>) = − [ 0.9 · ln(0.9) + 0.1 · ln(0.1) ] = 0.32508 nats
-          <div style="margin-top: 0.5rem; color: var(--color-emerald); font-weight: 700;">
+          <div class="footer-links font-bold text-emerald">
             ⟹ When q = p, Cross-Entropy equals the coin's intrinsic Entropy H(P)!
           </div>
         </div>
@@ -506,16 +506,16 @@
           </div>
           <div class="split-controls-col">
             <div>
-              <div class="clock-card cyan" style="margin-bottom: 0.85rem;">
+              <div class="clock-card cyan control-item-spaced">
                 <div class="clock-meta">
                   <span class="clock-label">Active Stage Cross-Entropy</span>
                   <span class="clock-badge readout-stage-badge">Stage 1</span>
                 </div>
-                <div class="clock-time readout-stage-entropy" style="font-size: 1.35rem; color:var(--color-time);">0.693 nats</div>
+                <div class="clock-time readout-stage-entropy clock-time-sm text-time">0.693 nats</div>
                 <p class="clock-subtext readout-stage-gap">+0.368 nats above minimum entropy</p>
               </div>
 
-              <div class="control-item" style="margin-bottom: 0.85rem;">
+              <div class="control-item control-item-spaced">
                 <div class="control-header">
                   <span>Learning Progression Stages</span>
                 </div>
@@ -538,14 +538,14 @@
                   </div>
                   <div class="ce-scenario-item" data-stage="4">
                     <span class="ce-scenario-title">5. Ideal Match (q = p = 0.90)</span>
-                    <span class="ce-scenario-val" style="color:var(--color-emerald);">0.32508 nats</span>
+                    <span class="ce-scenario-val text-emerald">0.32508 nats</span>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div class="toolbar-bottom" style="padding-top: 0.75rem;">
-              <div class="readout-stage-explanation" style="font-size: 0.84rem; color: var(--text-secondary); line-height: 1.5;">
+            <div class="toolbar-bottom">
+              <div class="readout-stage-explanation prose-note-sm">
                 Uninformed prior: assuming a fair coin (q = 0.50) yields high average surprise.
               </div>
             </div>
@@ -594,44 +594,43 @@
           </div>
           <div class="split-controls-col">
             <div>
-              <div class="twin-clocks-grid"
-                style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 0.85rem;">
+              <div class="twin-clocks-grid readout-grid-2 is-tight">
                 <div class="clock-card cyan">
                   <div class="clock-meta">
                     <span class="clock-label">Cross-Entropy</span>
                     <span class="clock-badge">H(P, Q)</span>
                   </div>
-                  <div class="clock-time readout-curve-ce" style="font-size: 1.25rem; color:var(--color-time);">0.325 nats</div>
+                  <div class="clock-time readout-curve-ce clock-time-sm text-time">0.325 nats</div>
                   <p class="clock-subtext">Total average surprise.</p>
                 </div>
-                <div class="clock-card" style="border-left: 3px solid var(--color-space);">
+                <div class="clock-card amber">
                   <div class="clock-meta">
-                    <span class="clock-label" style="color:var(--color-space);">KL Divergence</span>
+                    <span class="clock-label text-space">KL Divergence</span>
                     <span class="clock-badge">D_KL(P||Q)</span>
                   </div>
-                  <div class="clock-time readout-curve-kl" style="font-size: 1.25rem; color:var(--color-space);">0.000 nats</div>
+                  <div class="clock-time readout-curve-kl clock-time-sm text-space">0.000 nats</div>
                   <p class="clock-subtext">Excess / wasted surprise.</p>
                 </div>
               </div>
 
-              <div class="control-item" style="margin-bottom: 0.85rem;">
+              <div class="control-item control-item-spaced">
                 <div class="control-header">
                   <span>Selected Belief (q)</span>
                   <span class="control-val cyan val-curve-q">0.90</span>
                 </div>
                 <input type="range" class="range-slider slider-curve-q" min="5" max="95" value="90">
-                <div class="preset-chips" style="margin-top: 0.4rem;">
+                <div class="preset-chips preset-chips-spaced">
                   <button class="chip-btn chip-curve-p active" data-p="0.90">Biased Coin (p = 0.90)</button>
                   <button class="chip-btn chip-curve-p" data-p="0.50">Fair Coin (p = 0.50)</button>
                 </div>
               </div>
             </div>
 
-            <div class="toolbar-bottom" style="padding-top: 0.75rem; display: flex; align-items: center; justify-content: space-between;">
+            <div class="toolbar-bottom">
               <button class="btn-primary btn-sweep-curve">
                 <span>▶</span><span>Auto Sweep Belief</span>
               </button>
-              <div style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--text-secondary);">
+              <div class="mono-readout">
                 Minima at q = p: D_KL = 0
               </div>
             </div>
@@ -658,10 +657,10 @@
         </div>
         <div class="formula-body">
           <em>D</em>_KL( <em>P</em> ∥ <em>Q</em> ) = <em>H</em>(<em>P</em>, <em>Q</em>) − <em>H</em>(<em>P</em>)
-          <div style="margin-top: 0.5rem; font-size: 0.95rem; color: var(--text-secondary);">
+          <div class="footer-links text-secondary">
             = − [ <em>p</em> · ln(<em>q</em>) + (1−<em>p</em>) · ln(1−<em>q</em>) ] + [ <em>p</em> · ln(<em>p</em>) + (1−<em>p</em>) · ln(1−<em>p</em>) ]
           </div>
-          <div style="margin-top: 0.5rem; color: var(--color-space); font-weight: 700;">
+          <div class="footer-links font-bold text-space">
             ⟹ <em>D</em>_KL( <em>P</em> ∥ <em>Q</em> ) = − ∑ <em>p</em>_i · ln( <em>q</em>_i / <em>p</em>_i ) = ∑ <em>p</em>_i · ln( <em>p</em>_i / <em>q</em>_i )
           </div>
         </div>
@@ -698,7 +697,7 @@
       <p>
         Consider a language model prompted with:
       </p>
-      <p style="text-align: center; margin: 1.25rem 0; font-size: 1.25rem; font-family: var(--font-serif); font-style: italic;">
+      <p class="prose-equation-serif">
         “The soup...”
       </p>
       <p>
@@ -730,33 +729,32 @@
           </div>
           <div class="split-controls-col">
             <div>
-              <div class="twin-clocks-grid"
-                style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 0.85rem;">
+              <div class="twin-clocks-grid readout-grid-2 is-tight">
                 <div class="clock-card cyan">
                   <div class="clock-meta">
                     <span class="clock-label">Cross-Entropy Loss</span>
                     <span class="clock-badge readout-epoch-badge">Epoch 0</span>
                   </div>
-                  <div class="clock-time readout-ml-loss" style="font-size: 1.25rem; color:var(--color-time);">1.386 nats</div>
+                  <div class="clock-time readout-ml-loss clock-time-sm text-time">1.386 nats</div>
                   <p class="clock-subtext">Average surprise on next token.</p>
                 </div>
-                <div class="clock-card" style="border-left: 3px solid var(--color-emerald);">
+                <div class="clock-card emerald">
                   <div class="clock-meta">
-                    <span class="clock-label" style="color:var(--color-emerald);">Language Entropy Floor</span>
+                    <span class="clock-label text-emerald">Language Entropy Floor</span>
                     <span class="clock-badge">H(P)</span>
                   </div>
-                  <div class="clock-time readout-ml-entropy-floor" style="font-size: 1.25rem; color:var(--color-emerald);">1.048 nats</div>
+                  <div class="clock-time readout-ml-entropy-floor clock-time-sm text-emerald">1.048 nats</div>
                   <p class="clock-subtext">Irreducible linguistic chaos.</p>
                 </div>
               </div>
 
-              <div class="control-item" style="margin-bottom: 0.85rem;">
+              <div class="control-item control-item-spaced">
                 <div class="control-header">
                   <span>Training Optimization Progress</span>
                   <span class="control-val cyan val-ml-epoch">Epoch 0 (Untrained)</span>
                 </div>
                 <input type="range" class="range-slider slider-ml-epoch" min="0" max="100" value="0">
-                <div class="preset-chips" style="margin-top: 0.4rem;">
+                <div class="preset-chips preset-chips-spaced">
                   <button class="chip-btn chip-ml-epoch active" data-epoch="0">Epoch 0 (Uniform)</button>
                   <button class="chip-btn chip-ml-epoch" data-epoch="35">Epoch 35 (Learning)</button>
                   <button class="chip-btn chip-ml-epoch" data-epoch="100">Epoch 100 (Converged)</button>
@@ -767,33 +765,33 @@
               <div class="ce-token-list">
                 <div class="ce-token-row" data-token="0">
                   <span class="ce-token-label">“is delicious”</span>
-                  <div class="ce-token-bar-wrap"><div class="ce-token-bar-fill fill-token-0" style="width: 25%;"></div></div>
+                  <div class="ce-token-bar-wrap"><div class="ce-token-bar-fill fill-token-0 w-quarter"></div></div>
                   <span class="ce-token-val val-token-0">25.0%</span>
                   <span class="ce-token-loss loss-token-0">1.39 n</span>
                 </div>
                 <div class="ce-token-row" data-token="1">
                   <span class="ce-token-label">“was hot”</span>
-                  <div class="ce-token-bar-wrap"><div class="ce-token-bar-fill fill-token-1" style="width: 25%;"></div></div>
+                  <div class="ce-token-bar-wrap"><div class="ce-token-bar-fill fill-token-1 w-quarter"></div></div>
                   <span class="ce-token-val val-token-1">25.0%</span>
                   <span class="ce-token-loss loss-token-1">1.39 n</span>
                 </div>
                 <div class="ce-token-row" data-token="2">
                   <span class="ce-token-label">“spilled on rug”</span>
-                  <div class="ce-token-bar-wrap"><div class="ce-token-bar-fill fill-token-2" style="width: 25%;"></div></div>
+                  <div class="ce-token-bar-wrap"><div class="ce-token-bar-fill fill-token-2 w-quarter"></div></div>
                   <span class="ce-token-val val-token-2">25.0%</span>
                   <span class="ce-token-loss loss-token-2">1.39 n</span>
                 </div>
                 <div class="ce-token-row" data-token="3">
                   <span class="ce-token-label">“garden phone”</span>
-                  <div class="ce-token-bar-wrap"><div class="ce-token-bar-fill fill-token-3" style="width: 25%;"></div></div>
+                  <div class="ce-token-bar-wrap"><div class="ce-token-bar-fill fill-token-3 w-quarter"></div></div>
                   <span class="ce-token-val val-token-3">25.0%</span>
                   <span class="ce-token-loss loss-token-3">1.39 n</span>
                 </div>
               </div>
             </div>
 
-            <div class="toolbar-bottom" style="padding-top: 0.75rem;">
-              <div class="readout-ml-status" style="font-size: 0.84rem; color: var(--text-secondary); line-height: 1.5;">
+            <div class="toolbar-bottom">
+              <div class="readout-ml-status prose-note-sm">
                 Untrained model: uniform probabilities across all tokens lead to high loss and absurd completions.
               </div>
             </div>
@@ -881,7 +879,7 @@
       <p>
         <strong>Intuition First</strong> · An Explorable Science &amp; Mathematics Series by Aayush Agarwal
       </p>
-      <p style="margin-top: 0.5rem">
+      <p class="footer-links">
         <a href="../index.html">Series Home</a> ·
         <a href="01-motion-and-time.html">Part 1: Borrowed Seconds</a> ·
         <a href="02-light-cone.html">Part 2: The Boundaries of Causality</a> ·

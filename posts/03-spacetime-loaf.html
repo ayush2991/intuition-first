@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Angle of “Now”: Slicing the Spacetime Loaf · Intuition First</title>
+  <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/style.css">
   <meta name="description"
     content="There is no universal cosmic clock. See how motion tilts your slice through four-dimensional spacetime, reshaping simultaneous moments and the physical length of moving worlds.">
@@ -58,16 +59,14 @@
     <!-- Editorial Prose -->
     <article class="editorial-prose">
       <p>
-        In <a href="01-motion-and-time.html"
-          style="color:var(--color-time); font-weight:600; text-decoration:underline;">Part 1</a>, we discovered an
+        In <a class="text-link-accent" href="01-motion-and-time.html">Part 1</a>, we discovered an
         extraordinary geometric principle: <strong>everyone and everything moves through spacetime at a single invariant
           speed, always exactly equal to <em>c</em>.</strong> When you sit completely still, 100% of your speed carries
         you forward through time. The moment you begin moving through space, part of that total speed is diverted
         sideways, and your personal wristwatch inevitably ticks more slowly.
       </p>
       <p>
-        In <a href="02-light-cone.html"
-          style="color:var(--color-time); font-weight:600; text-decoration:underline;">Part 2</a>, we turned that
+        In <a class="text-link-accent" href="02-light-cone.html">Part 2</a>, we turned that
         insight into an actual map: <strong>coordinate spacetime</strong>. We calibrated time into distance units (<span
           class="math-badge">ct</span>), mapped trajectories as continuous <strong>worldlines</strong>, and watched
         outgoing flashes of light trace a majestic 45° boundary: the <strong>Cosmic Light Cone</strong>.
@@ -141,12 +140,12 @@
             <div class="clock-time readout-alice-time">3.00 <span>s</span></div>
             <p class="clock-subtext">100% of motion in time (ct). Coordinate speed: v = 0.</p>
           </div>
-          <div class="clock-card" style="border-left: 3px solid #facc15;">
+          <div class="clock-card photon">
             <div class="clock-meta">
               <span class="clock-label">Cosmic Light Cone</span>
-              <span class="clock-badge" style="background:rgba(250,204,21,0.15); color:#d97706;">45° Boundary</span>
+              <span class="clock-badge">45° Boundary</span>
             </div>
-            <div class="clock-time" style="color:#d97706;"><span style="font-size:1.4rem;">45.0°</span>
+            <div class="clock-time text-photon"><span class="clock-time-sm">45.0°</span>
               <span>cone</span>
             </div>
             <p class="clock-subtext">The universal causal boundary: photons travel along x = ct.</p>
@@ -165,7 +164,7 @@
               <span>▶</span><span>Auto Play</span>
             </button>
           </div>
-          <div class="orbit-sliders-grid" style="padding-top: 0.25rem;">
+          <div class="orbit-sliders-grid">
             <div class="control-item">
               <div class="control-header"><span>Azimuth (Orbit)</span></div>
               <input type="range" class="range-slider slider-azimuth" min="-3.14" max="3.14" step="0.05" value="-0.61">
@@ -180,7 +179,7 @@
               <button class="chip-btn chip-cam-preset active" data-preset="default" data-az="-0.61" data-el="0.44">3D View</button>
               <button class="chip-btn chip-cam-preset" data-az="0" data-el="0">Side (Space–Time)</button>
               <button class="chip-btn chip-cam-preset" data-az="0" data-el="1.30">Top (Space)</button>
-              <button class="btn-secondary btn-reset-view" style="padding: 0.25rem 0.65rem; font-size: 0.75rem;">Reset View</button>
+              <button class="btn-secondary btn-reset-view btn-compact">Reset View</button>
             </div>
             <span class="preset-tag">Slice: <strong>ct = const (Δt = 0)</strong></span>
           </div>
@@ -268,7 +267,7 @@
               <span class="clock-label">Bob's Personal Wristwatch</span>
               <span class="clock-badge readout-bob-speed">θ = 60° (0.50x Rate)</span>
             </div>
-            <div class="clock-time readout-bob-clock" style="color:var(--color-space);">1.75 <span>s</span></div>
+            <div class="clock-time readout-bob-clock text-space">1.75 <span>s</span></div>
             <p class="clock-subtext readout-bob-disp">Proper time (τ). Ticks at cos(60°) = 50.0% rate.</p>
           </div>
         </div>
@@ -292,7 +291,7 @@
               <span>▶</span><span>Auto Play</span>
             </button>
           </div>
-          <div class="orbit-sliders-grid" style="padding-top: 0.25rem;">
+          <div class="orbit-sliders-grid">
             <div class="control-item">
               <div class="control-header"><span>Azimuth (Orbit)</span></div>
               <input type="range" class="range-slider slider-azimuth" min="-3.14" max="3.14" step="0.05" value="-0.61">
@@ -311,7 +310,7 @@
               <button class="chip-btn chip-cam-preset active" data-preset="default" data-az="-0.61" data-el="0.44">3D</button>
               <button class="chip-btn chip-cam-preset" data-az="0" data-el="0">Side</button>
               <button class="chip-btn chip-cam-preset" data-az="0" data-el="1.30">Top</button>
-              <button class="btn-secondary btn-reset-view" style="padding: 0.25rem 0.65rem; font-size: 0.75rem;">Reset</button>
+              <button class="btn-secondary btn-reset-view btn-compact">Reset</button>
             </div>
             <span class="preset-tag">Tilt: <strong>tan φ = v/c</strong> | Aging: <strong>dτ = dt · cos θ</strong></span>
           </div>
@@ -408,7 +407,7 @@
               <span class="clock-label">Event 2: Front Beacon Strike</span>
               <span class="clock-badge">Hits Late</span>
             </div>
-            <div class="clock-time readout-alice-front-hit" style="color:var(--color-space);">3.73 <span>s</span></div>
+            <div class="clock-time readout-alice-front-hit text-space">3.73 <span>s</span></div>
             <p class="clock-subtext">Pulse chases fleeing front beacon: t_front = d' / (c − v).</p>
           </div>
         </div>
@@ -591,7 +590,7 @@
               <span class="clock-label">Event 2: Front Beacon Flash</span>
               <span class="clock-badge readout-ef-badge">t_F = 3.73 s</span>
             </div>
-            <div class="clock-time readout-ef-time" style="color:var(--color-space);">ct_F = 3.73 <span>m</span></div>
+            <div class="clock-time readout-ef-time text-space">ct_F = 3.73 <span>m</span></div>
             <p class="clock-subtext">Coordinate location: x_F = +3.73 m on Alice's platform.</p>
           </div>
         </div>
@@ -746,7 +745,7 @@
               <span class="clock-label">Bob's Slice (Tilted)</span>
               <span class="clock-badge readout-tilt-badge">Tilted by θ = 40.9°</span>
             </div>
-            <div class="clock-time readout-desync-val" style="color:var(--color-space);">Δt = 1.73 <span>s</span></div>
+            <div class="clock-time readout-desync-val text-space">Δt = 1.73 <span>s</span></div>
             <p class="clock-subtext readout-desync-text">Front beacon is in Alice's future; rear beacon is in Alice's past!</p>
           </div>
         </div>
@@ -759,13 +758,13 @@
               </div>
               <input type="range" class="range-slider amber slider-speed" min="0" max="985" value="866">
             </div>
-            <div class="preset-chips" style="flex-shrink: 0;">
+            <div class="preset-chips flex-shrink-0">
               <button class="chip-btn chip-slice-mode active" data-mode="both">Both Slices</button>
               <button class="chip-btn chip-slice-mode" data-mode="alice">Alice Only</button>
               <button class="chip-btn chip-slice-mode" data-mode="bob">Bob Only</button>
             </div>
           </div>
-          <div class="orbit-sliders-grid" style="padding-top: 0.25rem;">
+          <div class="orbit-sliders-grid">
             <div class="control-item">
               <div class="control-header"><span>Azimuth (Orbit)</span></div>
               <input type="range" class="range-slider slider-azimuth" min="-3.14" max="3.14" step="0.05" value="-0.61">
@@ -784,7 +783,7 @@
               <button class="chip-btn chip-cam-preset active" data-preset="default" data-az="-0.61" data-el="0.44">3D</button>
               <button class="chip-btn chip-cam-preset" data-az="0" data-el="0">Side</button>
               <button class="chip-btn chip-cam-preset" data-az="0" data-el="1.30">Top</button>
-              <button class="btn-secondary btn-reset-view" style="padding: 0.25rem 0.65rem; font-size: 0.75rem;">Reset</button>
+              <button class="btn-secondary btn-reset-view btn-compact">Reset</button>
             </div>
             <div class="math-badge readout-simultaneity-summary">
               Clock Desync: <strong>Δt = (v / c²) × Δx</strong>
@@ -841,7 +840,7 @@
               <span class="clock-label">Alice's Slice of "Now" as Seen by Bob</span>
               <span class="clock-badge readout-alice-tilt-badge">Tilted: Slope = −0.866</span>
             </div>
-            <div class="clock-time readout-bob-view-gap" style="color:var(--color-time);">Δτ = 1.73 <span>s</span></div>
+            <div class="clock-time readout-bob-view-gap text-time">Δτ = 1.73 <span>s</span></div>
             <p class="clock-subtext">Alice marks rear beacon before front beacon has occurred!</p>
           </div>
         </div>
@@ -966,7 +965,7 @@
               <span class="clock-label">Alice's Measurement (Platform)</span>
               <span class="clock-badge readout-gamma-badge">γ = 2.00 (θ = 60°)</span>
             </div>
-            <div class="clock-time readout-contracted-length" style="color:var(--color-space);">5.0 <span>m</span></div>
+            <div class="clock-time readout-contracted-length text-space">5.0 <span>m</span></div>
             <p class="clock-subtext readout-contracted-percent">Projected length: 10.0 m × cos(60°) = 5.0 m (50.0%).</p>
           </div>
         </div>
@@ -1075,13 +1074,13 @@
               <span class="clock-label">Passing Coach (As Measured)</span>
               <span class="clock-badge readout-dual-gamma">γ = 2.00 (θ = 60°)</span>
             </div>
-            <div class="clock-time readout-dual-measured" style="color:var(--color-space);">5.0 <span>m</span></div>
+            <div class="clock-time readout-dual-measured text-space">5.0 <span>m</span></div>
             <p class="clock-subtext readout-dual-note">Bob's invariant 10.0 m coach projects onto Alice's Now as 5.0 m.</p>
           </div>
         </div>
         <div class="artifact-controls artifact-controls-deck">
           <div class="controls-strip">
-            <div class="preset-chips" style="flex-shrink: 0;">
+            <div class="preset-chips flex-shrink-0">
               <button class="chip-btn chip-frame-btn active" data-frame="alice">1. Alice's Rest Frame</button>
               <button class="chip-btn chip-frame-btn" data-frame="bob">2. Bob's Rest Frame</button>
             </div>
@@ -1171,13 +1170,13 @@
               <span class="clock-label">Muon Wristwatch at Impact</span>
               <span class="clock-badge">Proper Lifespan = 2.2 µs</span>
             </div>
-            <div class="clock-time readout-muon-clock-val" style="color:var(--color-space);">1.50 <span>µs</span></div>
+            <div class="clock-time readout-muon-clock-val text-space">1.50 <span>µs</span></div>
             <p class="clock-subtext readout-muon-clock-sub">Muon survives (reaches surface before 2.2 µs proper time).</p>
           </div>
         </div>
         <div class="artifact-controls artifact-controls-deck">
           <div class="controls-strip">
-            <div class="preset-chips" style="flex-shrink: 0;">
+            <div class="preset-chips flex-shrink-0">
               <button class="chip-btn chip-muon-view active" data-view="earth">1. Earth Frame (10 km Atmosphere)</button>
               <button class="chip-btn chip-muon-view" data-view="muon">2. Muon Frame (447 m Atmosphere)</button>
             </div>
@@ -1269,7 +1268,7 @@
   <footer class="site-footer">
     <div class="wide-container">
       <p><strong>Intuition First</strong> · An Explorable Science & Mathematics Series by Aayush Agarwal</p>
-      <p style="margin-top: 0.5rem;">
+      <p class="footer-links">
         <a href="../index.html">Series Home</a> · <a href="01-motion-and-time.html">Part 1: Borrowed Seconds</a> · <a
           href="02-light-cone.html">Part 2: The Boundaries of Causality</a> · <a
           href="03-spacetime-loaf.html">Part 3: The Angle of “Now”</a> · <a

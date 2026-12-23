@@ -882,7 +882,7 @@
       if (elTime) elTime.textContent = state.t.toFixed(2) + ' s';
       if (elDistance) {
         if (ap.hasLanded) {
-          elDistance.innerHTML = '<span style="color:var(--color-danger); font-weight:700;">0.00 m (Landed on Surface)</span>';
+          elDistance.innerHTML = '<span class="text-danger font-bold">0.00 m (Landed on Surface)</span>';
         } else {
           elDistance.textContent = ap.altitude.toFixed(2) + ' m';
         }
@@ -892,9 +892,9 @@
 
       if (elAccel) {
         if (!ap.hasLanded) {
-          elAccel.innerHTML = '<span style="color:var(--color-emerald); font-weight:700;">0.00 m/s² (Pure Weightless Free Fall)</span>';
+          elAccel.innerHTML = '<span class="text-emerald font-bold">0.00 m/s² (Pure Weightless Free Fall)</span>';
         } else {
-          elAccel.innerHTML = '<span style="color:var(--color-danger); font-weight:700;">+9.80 m/s² (Surface Push Force)</span>';
+          elAccel.innerHTML = '<span class="text-danger font-bold">+9.80 m/s² (Surface Push Force)</span>';
         }
       }
 
@@ -2333,7 +2333,7 @@
         var altEl1 = cardCrash.querySelector('.panel-readout-alt');
         if (altEl1) {
           if (st1.hasLanded) {
-            altEl1.innerHTML = '<span style="color:var(--color-danger); font-weight:700;">Surface Crash (t = 2.48s)</span>';
+            altEl1.innerHTML = '<span class="text-danger font-bold">Surface Crash (t = 2.48s)</span>';
           } else {
             altEl1.textContent = 'Gap: ' + (state.earthSurfaceLeftX - st1.x).toFixed(2) + ' m';
           }
@@ -2355,7 +2355,7 @@
         var altEl3 = cardSlingshot.querySelector('.panel-readout-alt');
         if (altEl3) {
           if (st3.hasLanded) {
-            altEl3.innerHTML = '<span style="color:var(--color-photon); font-weight:700;">Returned to Earth (t = 2.80s)</span>';
+            altEl3.innerHTML = '<span class="text-photon font-bold">Returned to Earth (t = 2.80s)</span>';
           } else if (state.t < 1.4) {
             altEl3.textContent = 'Climbing Outward: x = ' + st3.x.toFixed(2) + 'm';
           } else {

@@ -7,12 +7,12 @@
 ### Core Architectural Invariants
 - **100% Static & Zero Build Step**: Runs directly via `file://` or GitHub Pages without build tools or bundlers.
 - **Single Source of Truth**:
-  - Design system specification: [`DESIGN_SYSTEM.md`](file:///usr/local/google/home/aayushagarwal/projects/intuition-first/DESIGN_SYSTEM.md) (authoritative for tokens, styles, and UI components)
-  - Global styles: [`css/style.css`](file:///usr/local/google/home/aayushagarwal/projects/intuition-first/css/style.css)
-  - Shared runtime utilities & theme engine: [`js/core.js`](file:///usr/local/google/home/aayushagarwal/projects/intuition-first/js/core.js)
-  - Modular essay simulation engines: `js/post-01.js`, `js/post-02.js`, `js/post-03.js`, `js/post-04.js`, `js/post-05.js`, `js/post-06.js`, etc.
-  - Landing hub: [`index.html`](file:///usr/local/google/home/aayushagarwal/projects/intuition-first/index.html)
-  - Longform essays: `posts/01-motion-and-time.html`, `posts/02-light-cone.html`, `posts/03-spacetime-loaf.html`, `posts/04-illusion-of-weight.html`, `posts/04-understanding-entropy.html`, `posts/05-cross-entropy.html`, `posts/06-moving-average.html`
+  - Design tokens & Monograph Light/Dark theme palette (colors, typography, spacing, radii, sizes, motion, z-index, canvas palette): `css/tokens.css` (always loaded before `css/style.css`)
+  - Global component & layout styles: `css/style.css`
+  - Shared runtime utilities & theme engine: `js/core.js`
+  - Modular essay simulation engines: `js/post-01.js`, `js/post-02.js`, `js/post-03.js`, `js/post-04.js`, `js/post-04-gravity.js`, `js/post-05.js`, `js/post-06.js`, `js/gravity-curvature.js`
+  - Landing hub: `index.html`
+  - Longform essays & labs: `posts/01-motion-and-time.html`, `posts/02-light-cone.html`, `posts/03-spacetime-loaf.html`, `posts/04-illusion-of-weight.html`, `posts/04-understanding-entropy.html`, `posts/05-cross-entropy.html`, `posts/06-moving-average.html`, `posts/gravity-curvature-lab.html`
 
 ---
 
@@ -74,21 +74,18 @@ Every article teaches **bottom-up**: mathematical formulas arrive as natural des
 
 ---
 
-## 4. Semantic Physics & Editorial Color Palette (Monograph Theme)
+## 4. Design System & Token Rules (Monograph Theme)
 
-Always retrieve canvas colors dynamically via `UniverseSimulations.getThemeColors()` rather than hardcoding hex values. For CSS variables, refer to [`DESIGN_SYSTEM.md`](file:///usr/local/google/home/aayushagarwal/projects/intuition-first/DESIGN_SYSTEM.md).
+`css/tokens.css` is the **single source of truth** for all visual tokens across both DOM and HTML5 Canvas. Every page must load `css/tokens.css` before `css/style.css`. Do not create a standalone `DESIGN_SYSTEM.md`.
 
-| Semantic Concept | Light Mode | Dark Mode | Canvas Property | Physical Meaning |
-| :--- | :--- | :--- | :--- | :--- |
-| **Canvas Background** | `#faf8f5` | `#141311` | — | Base interactive canvas surface (`--bg-space`) |
-| **Card Surface** | `#ffffff` | `#1c1a17` | — | Container & modal background (`--bg-card`) |
-| **Card Subtle** | `#f4f1ea` | `#181613` | — | Readout trays, chips (`--bg-card-subtle`) |
-| **Time / Rest Frame** | `#1d4ed8` | `#60a5fa` | `timeColor` | Motion through time, Alice's rest frame, $ct$-axis |
-| **Space / Motion** | `#c2410c` | `#fb923c` | `spaceColor` | Spatial displacement, Bob's frame, $v_x$, coordinate distance |
-| **Cosmic Invariant ($c$)** | `#6d28d9` | `#c084fc` | `invariantColor`| Cosmic speed limit $c$, invariant arc, 45° light cone |
-| **Light / Wavefronts** | `#b45309` | `#fbbf24` | `photonColor` | Outgoing photon wavefronts, beacon flashes |
-| **Sync / Entropy** | `#0f766e` | `#34d399` | `emeraldColor` | Invariant intervals, simultaneity, Shannon entropy |
-| **Forbidden / Decay** | `#b91c1c` | `#f87171` | `dangerColor` | Speeds $> c$, causality disconnect, Newtonian decay |
+### Token Groups in `css/tokens.css`
+- **Theme-invariant scales (`:root`)**: Font families (`--font-sans`, `--font-serif`, `--font-mono`), responsive type scale (`--text-display` through `--text-micro`, `--text-clock*`), font weights (`--weight-regular`–`--weight-extrabold`), line heights (`--leading-*`), letter spacing (`--tracking-*`), 4pt spacing scale (`--space-0`–`--space-24`), radii (`--radius-xs`–`--radius-full`), border widths (`--border-*`), control/icon/indicator sizes (`--size-*`), container widths & responsive canvas heights (`--container-*`, `--canvas-height*`), opacity (`--opacity-*`), blur (`--blur-*`), motion (`--duration-*`, `--ease-*`), and z-index layers (`--z-*`).
+- **Monograph Light & Dark Theme Palettes** (`:root`/`[data-theme="light"]`, `[data-theme="dark"]`, and `@media (prefers-color-scheme: dark)` fallback): Surfaces (`--bg-*`), hairlines (`--border-*`), typography colors (`--text-*`), semantic physics colors (`--color-time`, `--color-space`, `--color-invariant`, `--color-photon`, `--color-emerald`, `--color-danger` and their tints/borders/glows), chrome & shadows (`--shadow-*`), and live canvas tokens (`--canvas-*`). Every theme-variant token must stay in 100% parity across all three blocks.
+- **Canvas integration**: `UniverseSimulations.getThemeColors()` in `js/core.js` reads live CSS custom properties from `css/tokens.css` via `getComputedStyle(document.documentElement)`. Never hardcode static hex/rgba colors in canvas renderers or duplicate theme palettes in JS.
+
+### Styling Constraints
+- **No raw values in `css/style.css`**: Always reference tokens from `css/tokens.css` — no raw hex/`rgb()`/`rgba()`, raw `font-size`/`font-weight`/`line-height`/`letter-spacing` literals, raw `px`/`rem`/`z-index:`/duration literals outside `@media` queries, or static `calc(... + 2px)` offsets (pure sign negation like `calc(-1 * var(--lift-sm))` is fine).
+- **No inline styles or raw SVG dimensions**: Forbid inline `style="..."` attributes (in HTML or JS `innerHTML` templates), imperative layout/color `el.style.*` overrides, inline `<style>` tags, and hardcoded `<svg width height>` attributes. Use semantic classes in `css/style.css`.
 
 ---
 
@@ -131,7 +128,7 @@ Do not include redundant titles or subtitles when the preceding prose establishe
   ```html
   <div id="widget-[id]" class="interactive-artifact">
     <div class="artifact-header"><div class="artifact-badge">ILLUSTRATION 0X · [TITLE]</div></div>
-    <div class="canvas-viewport" style="padding: 1rem;">
+    <div class="canvas-viewport canvas-viewport-padded">
       <div class="synthesis-grid">
         <div class="synthesis-panel-card"><div class="synthesis-canvas-wrap"><canvas></canvas></div></div>
       </div>
@@ -176,6 +173,7 @@ Every essay uses this standard static document structure:
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>[Article Title] · Intuition First</title>
+    <link rel="stylesheet" href="../css/tokens.css" />
     <link rel="stylesheet" href="../css/style.css" />
     <meta name="description" content="[1-2 sentence core intuition summary]" />
     <script>

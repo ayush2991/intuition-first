@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Illusion of Weight: Why Gravity Is Pure Geometry · Intuition First</title>
+  <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/style.css">
   <meta name="description"
     content="Step inside Einstein’s falling elevator to discover why free fall is true weightlessness, how acceleration mimics gravity, and how mass bends the paths of straight lines.">
@@ -58,14 +59,11 @@
     <!-- Editorial Prose -->
     <article class="editorial-prose">
       <p>
-        In <a href="01-motion-and-time.html"
-          style="color:var(--color-time); font-weight:600; text-decoration:underline;">Part 1</a>, we discovered that
+        In <a class="text-link-accent" href="01-motion-and-time.html">Part 1</a>, we discovered that
         all entities travel through spacetime at a single invariant speed, <span class="math-badge">c</span>, trading
-        their tempo through time whenever they displace across space. In <a href="02-light-cone.html"
-          style="color:var(--color-time); font-weight:600; text-decoration:underline;">Part 2</a>, we plotted these
-        histories as continuous worldlines bounded by the forty-five-degree cosmic light cone. Then, in <a
-          href="03-spacetime-loaf.html"
-          style="color:var(--color-time); font-weight:600; text-decoration:underline;">Part 3</a>, we stacked these
+        their tempo through time whenever they displace across space. In <a class="text-link-accent" href="02-light-cone.html">Part 2</a>, we plotted these
+        histories as continuous worldlines bounded by the forty-five-degree cosmic light cone. Then, in <a class="text-link-accent"
+          href="03-spacetime-loaf.html">Part 3</a>, we stacked these
         temporal snapshots into an unbroken four-dimensional volume—the <strong>Spacetime Loaf</strong>—discovering how
         motion tilts an observer's slice of the present instant.
       </p>
@@ -131,21 +129,21 @@
               <span class="clock-label">Felt Acceleration</span>
               <span class="clock-badge">Local Accelerometer</span>
             </div>
-            <div class="clock-time readout-felt-g" style="color:var(--color-space);">1.00 <span>g</span></div>
+            <div class="clock-time readout-felt-g text-space">1.00 <span>g</span></div>
             <p class="clock-subtext">Mechanical acceleration measured by an onboard accelerometer.</p>
           </div>
         </div>
         <div class="artifact-controls artifact-controls-deck">
           <div class="controls-strip">
-            <div class="preset-chips" style="flex-shrink: 0;">
+            <div class="preset-chips flex-shrink-0">
               <button class="chip-btn chip-elevator-mode active" data-mode="earth">1. Resting on Earth (1g)</button>
               <button class="chip-btn chip-elevator-mode" data-mode="freefall">2. Free Fall (Cut Cable: 0g)</button>
               <button class="chip-btn chip-elevator-mode" data-mode="rocket">3. Deep Space Rocket (1g)</button>
             </div>
-            <button class="btn-secondary btn-drop-apple" style="flex-shrink: 0;">
+            <button class="btn-secondary btn-drop-apple flex-shrink-0">
               Drop Apple
             </button>
-            <div class="control-item" style="flex: 1; min-width: 140px;">
+            <div class="control-item flex-1">
               <div class="control-header">
                 <span>Field Strength (g)</span>
                 <span class="control-val cyan val-g-label">1.00 g</span>
@@ -154,7 +152,7 @@
             </div>
           </div>
           <div class="controls-preset-row">
-            <div class="math-badge readout-apple-status" style="width: 100%; text-align: left;">
+            <div class="math-badge readout-apple-status w-full text-left">
               Held in hand (at rest relative to cabin)
             </div>
           </div>
@@ -279,7 +277,7 @@
               <span class="clock-label">Vertical Deflection</span>
               <span class="clock-badge">Δy = ½ a (W/c)²</span>
             </div>
-            <div class="clock-time readout-deflection" style="color:var(--color-space);">3.15 <span>mm</span></div>
+            <div class="clock-time readout-deflection text-space">3.15 <span>mm</span></div>
             <p class="clock-subtext">Downward displacement observed relative to horizontal launch line.</p>
           </div>
           <div class="clock-card cyan">
@@ -293,21 +291,21 @@
         </div>
         <div class="artifact-controls artifact-controls-deck">
           <div class="controls-strip">
-            <div class="control-item" style="flex: 1; min-width: 160px;">
+            <div class="control-item flex-1">
               <div class="control-header">
                 <span>Photon Transit Progress</span>
                 <span class="control-val cyan">Width Scrubber</span>
               </div>
               <input type="range" class="range-slider slider-laser-progress" min="0" max="1000" value="750">
             </div>
-            <div class="control-item" style="flex: 1; min-width: 140px;">
+            <div class="control-item flex-1">
               <div class="control-header">
                 <span>Acceleration Rate (a)</span>
                 <span class="control-val amber val-laser-accel-label">2.5 g</span>
               </div>
               <input type="range" class="range-slider amber slider-laser-accel" min="5" max="50" value="25" step="1">
             </div>
-            <button class="btn-primary btn-play" style="flex-shrink: 0;">
+            <button class="btn-primary btn-play flex-shrink-0">
               <span>▶</span><span>Auto Play</span>
             </button>
           </div>
@@ -407,27 +405,27 @@
               <span class="clock-label">Bob's Summit Clock</span>
               <span class="clock-badge">Higher Potential (Δt > 0)</span>
             </div>
-            <div class="clock-time readout-summit-clock" style="color:var(--color-space);">100.0001 <span>s</span></div>
+            <div class="clock-time readout-summit-clock text-space">100.0001 <span>s</span></div>
             <p class="clock-subtext">Higher altitude: ticks measurably faster than the base clock.</p>
           </div>
         </div>
         <div class="artifact-controls artifact-controls-deck">
           <div class="controls-strip">
-            <div class="control-item" style="flex: 1; min-width: 160px;">
+            <div class="control-item flex-1">
               <div class="control-header">
                 <span>Tower Altitude (h)</span>
                 <span class="control-val cyan val-tower-height-label">8,848 m</span>
               </div>
               <input type="range" class="range-slider slider-tower-height" min="10" max="25000" value="8848">
             </div>
-            <div class="control-item" style="flex: 1; min-width: 140px;">
+            <div class="control-item flex-1">
               <div class="control-header">
                 <span>Surface Gravity (g)</span>
                 <span class="control-val amber val-tower-gravity-label">9.8 m/s²</span>
               </div>
               <input type="range" class="range-slider amber slider-tower-gravity" min="10" max="100" value="98">
             </div>
-            <button class="btn-primary btn-play" style="flex-shrink: 0;">
+            <button class="btn-primary btn-play flex-shrink-0">
               <span>❚❚</span><span>Pause</span>
             </button>
           </div>
@@ -509,7 +507,7 @@
               <span class="clock-label">Newtonian Interpretation</span>
               <span class="clock-badge">Accelerated Motion</span>
             </div>
-            <div class="clock-subtext readout-newton-state" style="font-size:0.86rem; color:var(--text-prose);">
+            <div class="clock-subtext readout-newton-state text-ui text-prose">
               Free fall: downward gravitational force causes acceleration g.
             </div>
           </div>
@@ -518,29 +516,29 @@
               <span class="clock-label">Einstein Spacetime Interpretation</span>
               <span class="clock-badge">Inertial Geodesic</span>
             </div>
-            <div class="clock-subtext readout-einstein-state" style="font-size:0.86rem; color:var(--text-prose);">
+            <div class="clock-subtext readout-einstein-state text-ui text-prose">
               Free fall: apple follows a straight geodesic through curved spacetime.
             </div>
           </div>
         </div>
         <div class="artifact-controls artifact-controls-deck">
           <div class="controls-strip">
-            <div class="control-item" style="flex: 1; min-width: 160px;">
+            <div class="control-item flex-1">
               <div class="control-header">
                 <span>Spacetime Scrubber (ct)</span>
                 <span class="control-val cyan">Coordinate Progress</span>
               </div>
               <input type="range" class="range-slider slider-geodesic-time" min="0" max="1000" value="500">
             </div>
-            <button class="btn-secondary btn-release-toggle" style="flex-shrink: 0;">
+            <button class="btn-secondary btn-release-toggle flex-shrink-0">
               Attach to Branch
             </button>
-            <button class="btn-primary btn-play" style="flex-shrink: 0;">
+            <button class="btn-primary btn-play flex-shrink-0">
               <span>▶</span><span>Auto Play</span>
             </button>
           </div>
           <div class="controls-preset-row">
-            <div class="math-badge" style="width: 100%; text-align: left;">
+            <div class="math-badge w-full text-left">
               What looks like a downward parabolic curve in space is actually a perfectly straight line drawn across
               warped spacetime coordinates.
             </div>
@@ -610,7 +608,7 @@
               <span class="clock-label">Test Mass Separation</span>
               <span class="clock-badge">Relative Geodesic Drift</span>
             </div>
-            <div class="clock-time readout-separation" style="color:var(--color-space);">7.72 <span>m</span></div>
+            <div class="clock-time readout-separation text-space">7.72 <span>m</span></div>
             <p class="clock-subtext">Distance measured between the two freely falling test spheres.</p>
           </div>
           <div class="clock-card cyan">
@@ -618,33 +616,32 @@
               <span class="clock-label">Spacetime Curvature Verdict</span>
               <span class="clock-badge">Riemann Curvature Tensor</span>
             </div>
-            <div class="clock-subtext readout-curvature-verdict"
-              style="font-size:0.86rem; color:var(--text-prose); margin-top:0.4rem;">
+            <div class="clock-subtext readout-curvature-verdict text-ui text-prose preset-chips-spaced">
               Horizontal geodesics converge toward planet center (Tidal compression).
             </div>
           </div>
         </div>
         <div class="artifact-controls artifact-controls-deck">
           <div class="controls-strip">
-            <div class="preset-chips" style="flex-shrink: 0;">
+            <div class="preset-chips flex-shrink-0">
               <button class="chip-btn chip-tidal-orientation active" data-orientation="horizontal">Horizontal Pair
                 (Convergence)</button>
               <button class="chip-btn chip-tidal-orientation" data-orientation="vertical">Vertical Pair
                 (Stretching)</button>
             </div>
-            <div class="control-item" style="flex: 1; min-width: 160px;">
+            <div class="control-item flex-1">
               <div class="control-header">
                 <span>Descent Progress</span>
                 <span class="control-val cyan">Trajectory Scrubber</span>
               </div>
               <input type="range" class="range-slider slider-tidal-progress" min="0" max="1000" value="600">
             </div>
-            <button class="btn-primary btn-play" style="flex-shrink: 0;">
+            <button class="btn-primary btn-play flex-shrink-0">
               <span>▶</span><span>Auto Play</span>
             </button>
           </div>
           <div class="controls-preset-row">
-            <div class="math-badge" style="width: 100%; text-align: left;">
+            <div class="math-badge w-full text-left">
               Tidal forces cannot be eliminated by any choice of reference frame: the relative acceleration of
               neighboring geodesics is the physical signature of true spacetime curvature.
             </div>
@@ -693,7 +690,7 @@
             <div class="artifact-badge">SIMULATION 06 · THE SPACETIME FUNNEL &amp; GRAVITATIONAL LENSING</div>
           </div>
         </div>
-        <div class="canvas-viewport" style="min-height: 380px;">
+        <div class="canvas-viewport canvas-min-h">
           <canvas></canvas>
         </div>
         <div class="twin-clocks-panel">
@@ -702,7 +699,7 @@
               <span class="clock-label">Light Deflection Angle</span>
               <span class="clock-badge">θ = 4GM / (c² R)</span>
             </div>
-            <div class="clock-time readout-deflection-angle" style="color:var(--color-space);">1.750 <span>arcsec</span></div>
+            <div class="clock-time readout-deflection-angle text-space">1.750 <span>arcsec</span></div>
             <p class="clock-subtext">Starlight bending during total solar eclipse (Eddington 1919).</p>
           </div>
           <div class="clock-card cyan">
@@ -716,29 +713,29 @@
         </div>
         <div class="artifact-controls artifact-controls-deck">
           <div class="controls-strip">
-            <div class="control-item" style="flex: 1; min-width: 140px;">
+            <div class="control-item flex-1">
               <div class="control-header">
                 <span>Central Star Mass</span>
                 <span class="control-val amber val-star-mass-label">1.0 M☉</span>
               </div>
               <input type="range" class="range-slider amber slider-star-mass" min="5" max="30" value="10">
             </div>
-            <div class="control-item" style="flex: 1; min-width: 140px;">
+            <div class="control-item flex-1">
               <div class="control-header">
                 <span>3D Viewing Elevation</span>
                 <span class="control-val cyan val-view-angle-label">35°</span>
               </div>
               <input type="range" class="range-slider slider-view-angle" min="15" max="75" value="35">
             </div>
-            <button class="btn-secondary btn-lensing-toggle" style="flex-shrink: 0;">
+            <button class="btn-secondary btn-lensing-toggle flex-shrink-0">
               Mode: Einstein (1.75″)
             </button>
-            <button class="btn-primary btn-play" style="flex-shrink: 0;">
+            <button class="btn-primary btn-play flex-shrink-0">
               <span>❚❚</span><span>Pause</span>
             </button>
           </div>
           <div class="controls-preset-row">
-            <div class="math-badge" style="width: 100%; text-align: left;">
+            <div class="math-badge w-full text-left">
               General relativity predicts twice the light deflection of Newtonian corpuscular theory because both
               spatial curvature and gravitational time dilation contribute equally to bending light rays.
             </div>
@@ -871,7 +868,7 @@
   <footer class="site-footer">
     <div class="wide-container">
       <p><strong>Intuition First</strong> · An Explorable Science &amp; Mathematics Series by Aayush Agarwal</p>
-      <p style="margin-top: 0.5rem;">
+      <p class="footer-links">
         <a href="../index.html">Series Home</a> · <a href="01-motion-and-time.html">Part 1: Borrowed Seconds</a> · <a
           href="02-light-cone.html">Part 2: The Boundaries of Causality</a> · <a
           href="03-spacetime-loaf.html">Part 3: The Angle of “Now”</a> · <a

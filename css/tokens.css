@@ -1,0 +1,525 @@
+/* ==========================================================================
+   Intuition First — Design Tokens (Single Source of Truth)
+   Theme-invariant scales, responsive layout tokens, and the Monograph
+   Light / Dark theme palette (including live HTML5 Canvas tokens).
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. Font Families
+     ------------------------------------------------------------------------ */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-body: var(--font-serif);
+
+  /* ------------------------------------------------------------------------
+     2. Typography Scale (Responsive overrides defined at bottom of file)
+     ------------------------------------------------------------------------ */
+  --body-font-size: 18px;
+  --body-line-height: 1.72;
+
+  --text-display: 3.25rem;      /* Hero headline */
+  --text-title: 2.75rem;        /* Essay H1 */
+  --text-h2: 1.75rem;           /* Section & series group headings */
+  --text-h3: 1.25rem;           /* Subsections, card titles, subtitles */
+  --text-h4: 1.0625rem;         /* Minor headings, formula expressions, telemetry values */
+  --text-body: 1.125rem;        /* Editorial prose paragraphs & lists */
+  --text-body-sm: 0.9375rem;    /* Card descriptions, formula notes, author bio, tables */
+  --text-ui: 0.8125rem;         /* Nav links, buttons, controls, footer, drawer links */
+  --text-caption: 0.75rem;      /* Labels, chips, meta, col headers, readouts */
+  --text-micro: 0.6875rem;      /* Overlines, taxonomy badges, status tags */
+  --text-clock: 1.75rem;        /* Primary tabular clock readout */
+  --text-clock-sm: 1.375rem;    /* Compact textual clock readout */
+  --text-clock-strip: 1.125rem; /* Inline single-row controls-strip clock readout */
+  --text-inline-math: 0.85em;   /* Inline math pill relative to surrounding prose */
+
+  /* Font Weights */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  /* Line Heights */
+  --leading-none: 1;
+  --leading-tight: 1.15;
+  --leading-snug: 1.32;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+  --leading-prose: 1.72;
+
+  /* Letter Spacing (Tracking) */
+  --tracking-tighter: -0.035em;
+  --tracking-tight: -0.02em;
+  --tracking-snug: -0.01em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.04em;
+  --tracking-wider: 0.06em;
+  --tracking-widest: 0.08em;
+
+  /* ------------------------------------------------------------------------
+     3. Spacing Scale (4pt / 0.25rem Grid)
+     ------------------------------------------------------------------------ */
+  --space-0: 0;
+  --space-0-5: 0.125rem;        /* 2px */
+  --space-1: 0.25rem;           /* 4px */
+  --space-1-5: 0.375rem;        /* 6px */
+  --space-2: 0.5rem;            /* 8px */
+  --space-2-5: 0.625rem;        /* 10px */
+  --space-3: 0.75rem;           /* 12px */
+  --space-3-5: 0.875rem;        /* 14px */
+  --space-4: 1rem;              /* 16px */
+  --space-5: 1.25rem;           /* 20px */
+  --space-6: 1.5rem;            /* 24px */
+  --space-7: 1.75rem;           /* 28px */
+  --space-8: 2rem;              /* 32px */
+  --space-9: 2.25rem;           /* 36px */
+  --space-10: 2.5rem;           /* 40px */
+  --space-11: 2.75rem;          /* 44px */
+  --space-12: 3rem;             /* 48px */
+  --space-14: 3.5rem;           /* 56px */
+  --space-24: 6rem;             /* 96px */
+
+  /* ------------------------------------------------------------------------
+     4. Radii & Borders
+     ------------------------------------------------------------------------ */
+  --radius-xs: 0.25rem;         /* 4px — tags, small badges, bar fills */
+  --radius-sm: 0.375rem;        /* 6px — chips, math badges, brand badge */
+  --radius-md: 0.5rem;          /* 8px — inputs, compact cards, drawer close */
+  --radius-lg: 0.625rem;        /* 10px — canvases, clock cards, blockquotes */
+  --radius-xl: 0.875rem;        /* 14px — series cards, callouts, formula cards */
+  --radius-2xl: 1rem;           /* 16px — interactive artifacts, philosophy card */
+  --radius-full: 9999px;        /* Pills & circular buttons */
+
+  --border-thin: 1px;
+  --border-thick: 2px;
+  --border-accent: 3px;
+  --border-callout: 4px;
+
+  /* ------------------------------------------------------------------------
+     5. Control, Icon & Indicator Sizes
+     ------------------------------------------------------------------------ */
+  --size-nav-height: 3.75rem;
+  --size-progress-bar: 2.5px;
+  --size-icon-xs: 0.875rem;     /* 14px — social chip & contact action icons */
+  --size-icon-sm: 1rem;         /* 16px — drawer tab & footer icons */
+  --size-icon-md: 1.125rem;     /* 18px — close & modal icons */
+  --size-dot: 0.375rem;         /* 6px — status indicator dot */
+  --size-control-sm: 2rem;      /* 32px — brand badge, close button */
+  --size-touch-min: 2.5rem;     /* 40px — mobile primary button touch target */
+  --size-avatar: 3.25rem;       /* 52px — author bio badge */
+  --size-slider-track: 0.3125rem;
+  --size-slider-thumb: 1rem;
+  --size-bar-height: 0.5rem;    /* 8px — token probability bar */
+  --size-badge-min: 1.25rem;
+  --size-accent-bar: 2px;
+  --size-strip-control-min: 10rem;
+  --size-room-code: 1.125rem;
+  --size-room-label: 6.5rem;
+  --size-room-val: 3.125rem;
+  --size-token-label: 8.125rem; /* 130px */
+  --size-token-val: 3.25rem;    /* 52px */
+  --size-token-loss: 3.75rem;   /* 60px */
+  --size-brand-max-mobile: 9.75rem;
+
+  /* ------------------------------------------------------------------------
+     6. Layout Widths & Canvas Heights (Responsive overrides below)
+     ------------------------------------------------------------------------ */
+  --container-reading: 680px;
+  --container-subtitle: 640px;
+  --container-hero: 780px;
+  --container-breakout: 820px;
+  --container-wide: 1040px;
+  --container-max: 1200px;
+  --container-table-sm: 440px;
+  --drawer-width: 360px;
+  --drawer-max-width: 86vw;
+  --grid-telemetry-min: 130px;
+  --grid-control-min: 240px;
+
+  --canvas-height: 380px;
+  --canvas-height-split: 420px;
+  --canvas-height-compact: 350px;
+  --canvas-height-md: 310px;
+  --canvas-height-tall: 440px;
+  --canvas-height-xl: 480px;
+  --canvas-height-trajectory: 260px;
+  --canvas-height-panel: 220px;
+  --canvas-height-circle: 200px;
+  --canvas-height-snapshot: 140px;
+
+  /* ------------------------------------------------------------------------
+     7. Opacity, Blur, Motion & Z-Index
+     ------------------------------------------------------------------------ */
+  --opacity-subtle: 0.9;
+  --opacity-hover: 0.85;
+  --opacity-muted: 0.8;
+  --opacity-disabled: 0.65;
+
+  --blur-nav: 16px;
+  --blur-backdrop: 4px;
+
+  --duration-progress: 0.1s;
+  --duration-fast: 0.15s;
+  --duration-base: 0.2s;
+  --duration-slow: 0.25s;
+  --duration-drawer: 0.28s;
+  --ease-standard: ease;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-linear: linear;
+
+  --lift-sm: 1px;
+  --lift-md: 2px;
+  --lift-lg: 3px;
+  --nudge-sm: 3px;
+  --nudge-md: 4px;
+
+  --z-nav: 50;
+  --z-floating-tab: 90;
+  --z-progress: 100;
+  --z-backdrop: 110;
+  --z-drawer: 120;
+}
+
+/* ==========================================================================
+   8. MONOGRAPH THEME: LIGHT & DARK MODES
+   Every theme-variant token is defined in parity across Light, Dark, and
+   the prefers-color-scheme: dark fallback.
+   ========================================================================== */
+
+/* 1. MONOGRAPH — LIGHT (Default: Warm Archival Parchment) */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg-space: #faf8f5;
+  --bg-card: #ffffff;
+  --bg-card-subtle: #f4f1ea;
+  --bg-surface-elevated: #ede8de;
+  --bg-footer: #f4f1ea;
+
+  /* Hairlines & Borders */
+  --border-subtle: #e5e0d5;
+  --border-medium: #d1cac0;
+  --border-active: #1d4ed8;
+
+  /* Typography Colors */
+  --text-primary: #18191b;
+  --text-secondary: #4a4e57;
+  --text-prose: #24272c;
+  --text-emphasis: #18191b;
+  --text-muted: #646872;
+  --text-faint: #989ba4;
+  --text-on-accent: #ffffff;
+  --text-on-selection: #ffffff;
+
+  /* Physics Semantic Palette */
+  --color-time: #1d4ed8;
+  --color-time-tint: rgba(29, 78, 216, 0.08);
+  --color-time-border: rgba(29, 78, 216, 0.24);
+  --color-time-hover-border: rgba(29, 78, 216, 0.4);
+  --color-time-glow: rgba(29, 78, 216, 0.14);
+  --color-space: #c2410c;
+  --color-space-border: rgba(194, 65, 12, 0.24);
+  --color-space-hover-border: rgba(194, 65, 12, 0.4);
+  --color-space-glow: rgba(194, 65, 12, 0.14);
+  --color-invariant: #6d28d9;
+  --color-photon: #b45309;
+  --color-photon-tint: rgba(180, 83, 9, 0.12);
+  --color-emerald: #0f766e;
+  --color-emerald-border: rgba(15, 118, 110, 0.24);
+  --color-emerald-hover-border: rgba(15, 118, 110, 0.4);
+  --color-danger: #b91c1c;
+
+  /* Chrome & UI Elements */
+  --nav-bg: rgba(250, 248, 245, 0.94);
+  --scrim-backdrop: rgba(9, 11, 16, 0.45);
+  --bg-canvas-outer: #ffffff;
+  --bg-canvas: #ffffff;
+  --border-canvas: #e5e0d5;
+  --slider-track: #e5e0d5;
+  --slider-thumb-bg: #ffffff;
+  --chip-bg: #ede8de;
+  --chip-hover: #e2dcd0;
+  --btn-secondary-bg: #ede8de;
+  --btn-secondary-hover: #e2dcd0;
+  --math-badge-bg: #f4f1ea;
+  --drawer-active-bg: #f4f1ea;
+  --brand-badge-bg: #18191b;
+  --brand-badge-text: #faf8f5;
+  --brand-badge-shadow: 0 1px 3px rgba(24, 25, 27, 0.12);
+
+  /* Elevation & Shadows */
+  --shadow-card: 0 1px 3px rgba(24, 25, 27, 0.04);
+  --shadow-card-hover: 0 4px 14px rgba(24, 25, 27, 0.08);
+  --shadow-artifact: 0 2px 12px -2px rgba(24, 25, 27, 0.05), 0 1px 3px rgba(24, 25, 27, 0.03);
+  --shadow-control: 0 1px 3px rgba(24, 25, 27, 0.08);
+  --shadow-thumb: 0 1px 3px rgba(24, 25, 27, 0.18), 0 0 0 1px rgba(24, 25, 27, 0.04);
+  --shadow-thumb-hover-time: 0 2px 8px rgba(24, 25, 27, 0.18), 0 0 0 4px var(--color-time-glow);
+  --shadow-thumb-hover-space: 0 2px 8px rgba(24, 25, 27, 0.18), 0 0 0 4px var(--color-space-glow);
+  --shadow-btn-hover: 0 4px 14px var(--color-time-glow);
+  --shadow-tab: 0 4px 18px -2px rgba(24, 25, 27, 0.12), 0 2px 6px -1px rgba(24, 25, 27, 0.06);
+  --shadow-drawer: 0 20px 40px -10px rgba(24, 25, 27, 0.25);
+  --shadow-focus-ring: 0 0 0 2px var(--color-time);
+
+  /* Canvas Palette (consumed by js/core.js getThemeColors) */
+  --canvas-grid: rgba(24, 25, 27, 0.06);
+  --canvas-axis: #18191b;
+  --canvas-axis-arrow: #18191b;
+  --canvas-axis-label: #18191b;
+  --canvas-constraint-arc: #d1cac0;
+  --canvas-time-subtle: rgba(29, 78, 216, 0.12);
+  --canvas-space-subtle: rgba(194, 65, 12, 0.12);
+  --canvas-dot-center: #ffffff;
+  --canvas-pill-bg: rgba(255, 255, 255, 0.96);
+  --canvas-pill-border: #e5e0d5;
+  --canvas-pill-text: #18191b;
+  --canvas-muon-top: rgba(29, 78, 216, 0.05);
+  --canvas-muon-bottom: rgba(29, 78, 216, 0.16);
+}
+
+/* 2. MONOGRAPH — DARK (Scholarly Archive / Warm Deep Umber) */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg-space: #141311;
+  --bg-card: #1c1a17;
+  --bg-card-subtle: #181613;
+  --bg-surface-elevated: #24221e;
+  --bg-footer: #0e0d0c;
+
+  /* Hairlines & Borders */
+  --border-subtle: rgba(232, 228, 218, 0.1);
+  --border-medium: rgba(232, 228, 218, 0.2);
+  --border-active: #60a5fa;
+
+  /* Typography Colors */
+  --text-primary: #f4f1ea;
+  --text-secondary: #d4cebf;
+  --text-prose: #e8e4da;
+  --text-emphasis: #ffffff;
+  --text-muted: #9e998e;
+  --text-faint: #736f66;
+  --text-on-accent: #0e0d0c;
+  --text-on-selection: #ffffff;
+
+  /* Physics Semantic Palette */
+  --color-time: #60a5fa;
+  --color-time-tint: rgba(96, 165, 250, 0.12);
+  --color-time-border: rgba(96, 165, 250, 0.25);
+  --color-time-hover-border: rgba(96, 165, 250, 0.45);
+  --color-time-glow: rgba(96, 165, 250, 0.18);
+  --color-space: #fb923c;
+  --color-space-border: rgba(251, 146, 60, 0.25);
+  --color-space-hover-border: rgba(251, 146, 60, 0.45);
+  --color-space-glow: rgba(251, 146, 60, 0.18);
+  --color-invariant: #c084fc;
+  --color-photon: #fbbf24;
+  --color-photon-tint: rgba(251, 191, 36, 0.15);
+  --color-emerald: #34d399;
+  --color-emerald-border: rgba(52, 211, 153, 0.25);
+  --color-emerald-hover-border: rgba(52, 211, 153, 0.45);
+  --color-danger: #f87171;
+
+  /* Chrome & UI Elements */
+  --nav-bg: rgba(20, 19, 17, 0.94);
+  --scrim-backdrop: rgba(9, 11, 16, 0.6);
+  --bg-canvas-outer: #181613;
+  --bg-canvas: #181613;
+  --border-canvas: rgba(232, 228, 218, 0.1);
+  --slider-track: #24221e;
+  --slider-thumb-bg: #ffffff;
+  --chip-bg: #24221e;
+  --chip-hover: #2e2b26;
+  --btn-secondary-bg: #24221e;
+  --btn-secondary-hover: #2e2b26;
+  --math-badge-bg: #181613;
+  --drawer-active-bg: rgba(96, 165, 250, 0.08);
+  --brand-badge-bg: #ffffff;
+  --brand-badge-text: #090b10;
+  --brand-badge-shadow: 0 0 12px rgba(255, 255, 255, 0.15);
+
+  /* Elevation & Shadows */
+  --shadow-card: 0 4px 16px -2px rgba(0, 0, 0, 0.4);
+  --shadow-card-hover: 0 8px 24px -4px rgba(0, 0, 0, 0.55);
+  --shadow-artifact: 0 12px 30px -6px rgba(0, 0, 0, 0.6);
+  --shadow-control: 0 1px 3px rgba(0, 0, 0, 0.25);
+  --shadow-thumb: 0 1px 3px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-thumb-hover-time: 0 2px 8px rgba(0, 0, 0, 0.35), 0 0 0 4px var(--color-time-glow);
+  --shadow-thumb-hover-space: 0 2px 8px rgba(0, 0, 0, 0.35), 0 0 0 4px var(--color-space-glow);
+  --shadow-btn-hover: 0 4px 14px var(--color-time-glow);
+  --shadow-tab: 0 6px 24px -4px rgba(0, 0, 0, 0.55), 0 2px 8px -2px rgba(0, 0, 0, 0.4);
+  --shadow-drawer: 0 24px 48px -10px rgba(0, 0, 0, 0.8);
+  --shadow-focus-ring: 0 0 0 2px var(--color-time);
+
+  /* Canvas Palette */
+  --canvas-grid: rgba(232, 228, 218, 0.06);
+  --canvas-axis: #d4cebf;
+  --canvas-axis-arrow: #f4f1ea;
+  --canvas-axis-label: #f4f1ea;
+  --canvas-constraint-arc: rgba(232, 228, 218, 0.2);
+  --canvas-time-subtle: rgba(96, 165, 250, 0.2);
+  --canvas-space-subtle: rgba(251, 146, 60, 0.2);
+  --canvas-dot-center: #ffffff;
+  --canvas-pill-bg: rgba(28, 26, 23, 0.95);
+  --canvas-pill-border: rgba(232, 228, 218, 0.15);
+  --canvas-pill-text: #f4f1ea;
+  --canvas-muon-top: rgba(96, 165, 250, 0.06);
+  --canvas-muon-bottom: rgba(96, 165, 250, 0.22);
+}
+
+/* 3. SYSTEM DARK FALLBACK (when data-theme is not yet set via JS) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --bg-space: #141311;
+    --bg-card: #1c1a17;
+    --bg-card-subtle: #181613;
+    --bg-surface-elevated: #24221e;
+    --bg-footer: #0e0d0c;
+
+    --border-subtle: rgba(232, 228, 218, 0.1);
+    --border-medium: rgba(232, 228, 218, 0.2);
+    --border-active: #60a5fa;
+
+    --text-primary: #f4f1ea;
+    --text-secondary: #d4cebf;
+    --text-prose: #e8e4da;
+    --text-emphasis: #ffffff;
+    --text-muted: #9e998e;
+    --text-faint: #736f66;
+    --text-on-accent: #0e0d0c;
+    --text-on-selection: #ffffff;
+
+    --color-time: #60a5fa;
+    --color-time-tint: rgba(96, 165, 250, 0.12);
+    --color-time-border: rgba(96, 165, 250, 0.25);
+    --color-time-hover-border: rgba(96, 165, 250, 0.45);
+    --color-time-glow: rgba(96, 165, 250, 0.18);
+    --color-space: #fb923c;
+    --color-space-border: rgba(251, 146, 60, 0.25);
+    --color-space-hover-border: rgba(251, 146, 60, 0.45);
+    --color-space-glow: rgba(251, 146, 60, 0.18);
+    --color-invariant: #c084fc;
+    --color-photon: #fbbf24;
+    --color-photon-tint: rgba(251, 191, 36, 0.15);
+    --color-emerald: #34d399;
+    --color-emerald-border: rgba(52, 211, 153, 0.25);
+    --color-emerald-hover-border: rgba(52, 211, 153, 0.45);
+    --color-danger: #f87171;
+
+    --nav-bg: rgba(20, 19, 17, 0.94);
+    --scrim-backdrop: rgba(9, 11, 16, 0.6);
+    --bg-canvas-outer: #181613;
+    --bg-canvas: #181613;
+    --border-canvas: rgba(232, 228, 218, 0.1);
+    --slider-track: #24221e;
+    --slider-thumb-bg: #ffffff;
+    --chip-bg: #24221e;
+    --chip-hover: #2e2b26;
+    --btn-secondary-bg: #24221e;
+    --btn-secondary-hover: #2e2b26;
+    --math-badge-bg: #181613;
+    --drawer-active-bg: rgba(96, 165, 250, 0.08);
+    --brand-badge-bg: #ffffff;
+    --brand-badge-text: #090b10;
+    --brand-badge-shadow: 0 0 12px rgba(255, 255, 255, 0.15);
+
+    --shadow-card: 0 4px 16px -2px rgba(0, 0, 0, 0.4);
+    --shadow-card-hover: 0 8px 24px -4px rgba(0, 0, 0, 0.55);
+    --shadow-artifact: 0 12px 30px -6px rgba(0, 0, 0, 0.6);
+    --shadow-control: 0 1px 3px rgba(0, 0, 0, 0.25);
+    --shadow-thumb: 0 1px 3px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    --shadow-thumb-hover-time: 0 2px 8px rgba(0, 0, 0, 0.35), 0 0 0 4px var(--color-time-glow);
+    --shadow-thumb-hover-space: 0 2px 8px rgba(0, 0, 0, 0.35), 0 0 0 4px var(--color-space-glow);
+    --shadow-btn-hover: 0 4px 14px var(--color-time-glow);
+    --shadow-tab: 0 6px 24px -4px rgba(0, 0, 0, 0.55), 0 2px 8px -2px rgba(0, 0, 0, 0.4);
+    --shadow-drawer: 0 24px 48px -10px rgba(0, 0, 0, 0.8);
+    --shadow-focus-ring: 0 0 0 2px var(--color-time);
+
+    --canvas-grid: rgba(232, 228, 218, 0.06);
+    --canvas-axis: #d4cebf;
+    --canvas-axis-arrow: #f4f1ea;
+    --canvas-axis-label: #f4f1ea;
+    --canvas-constraint-arc: rgba(232, 228, 218, 0.2);
+    --canvas-time-subtle: rgba(96, 165, 250, 0.2);
+    --canvas-space-subtle: rgba(251, 146, 60, 0.2);
+    --canvas-dot-center: #ffffff;
+    --canvas-pill-bg: rgba(28, 26, 23, 0.95);
+    --canvas-pill-border: rgba(232, 228, 218, 0.15);
+    --canvas-pill-text: #f4f1ea;
+    --canvas-muon-top: rgba(96, 165, 250, 0.06);
+    --canvas-muon-bottom: rgba(96, 165, 250, 0.22);
+  }
+}
+
+/* ==========================================================================
+   9. Responsive Token Overrides
+   Components consume the same semantic token across all viewports.
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  :root {
+    --canvas-height-split: 340px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --text-title: 2.25rem;
+    --canvas-height: 300px;
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --canvas-height-panel: 210px;
+    --canvas-height-circle: 220px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --text-display: 2.15rem;
+    --text-title: 1.85rem;
+    --text-h2: 1.35rem;
+    --text-h3: 1.125rem;
+    --text-h4: 1rem;
+    --text-body: 1.0625rem;
+    --text-body-sm: 0.875rem;
+    --text-ui: 0.75rem;
+    --text-caption: 0.6875rem;
+    --text-micro: 0.625rem;
+    --text-clock: 1.25rem;
+    --text-clock-sm: 1.125rem;
+
+    --size-nav-height: 3.25rem;
+    --size-slider-track: 0.25rem;
+
+    --canvas-height: 240px;
+    --canvas-height-split: 260px;
+    --canvas-height-compact: 260px;
+    --canvas-height-md: 240px;
+    --canvas-height-tall: 280px;
+    --canvas-height-xl: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --size-room-label: 5.5rem;
+    --size-room-val: 2.75rem;
+  }
+}
+
+@media (max-width: 380px) {
+  :root {
+    --text-clock: 1.125rem;
+    --size-brand-max-mobile: 7.75rem;
+    --canvas-height: 220px;
+  }
+}

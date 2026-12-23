@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Architecture of Surprise: What Entropy Really Measures · Intuition First</title>
+  <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/style.css">
   <meta name="description"
     content="From coin tosses to shuffled decks: how turning unexpectedness into mathematical surprise transforms the mystery of entropy into an exact measure of missing information.">
@@ -73,22 +74,22 @@
         Imagine a coin-tossing scenario with the following outcomes and corresponding probabilities:
       </p>
 
-      <div style="margin: 1.5rem 0; overflow-x: auto;">
-        <table style="width: 100%; max-width: 440px; margin: 0 auto; border-collapse: collapse; font-size: 0.95rem;">
+      <div class="data-table-wrap">
+        <table class="data-table data-table-sm">
           <thead>
-            <tr style="border-bottom: 2px solid var(--border-medium); background: var(--bg-card-subtle);">
-              <th style="padding: 0.65rem 1rem; text-align: left;">Outcome</th>
-              <th style="padding: 0.65rem 1rem; text-align: right;">Probability</th>
+            <tr>
+              <th>Outcome</th>
+              <th class="text-right">Probability</th>
             </tr>
           </thead>
           <tbody>
-            <tr style="border-bottom: 1px solid var(--border-subtle);">
-              <td style="padding: 0.65rem 1rem;">Heads (<em>H</em>)</td>
-              <td style="padding: 0.65rem 1rem; text-align: right; font-weight: 700; color: var(--color-time);">1.0</td>
+            <tr>
+              <td>Heads (<em>H</em>)</td>
+              <td class="text-right font-bold text-time">1.0</td>
             </tr>
-            <tr style="border-bottom: 1px solid var(--border-subtle);">
-              <td style="padding: 0.65rem 1rem;">Tails (<em>T</em>)</td>
-              <td style="padding: 0.65rem 1rem; text-align: right; color: var(--text-faint);">0.0</td>
+            <tr>
+              <td>Tails (<em>T</em>)</td>
+              <td class="text-right text-faint">0.0</td>
             </tr>
           </tbody>
         </table>
@@ -123,23 +124,22 @@
           </div>
           <div class="split-controls-col">
             <div>
-              <div class="clock-card cyan" style="margin-bottom: 0.85rem;">
+              <div class="clock-card cyan control-item-spaced">
                 <div class="clock-meta">
                   <span class="clock-label">Last Flip Result</span>
                   <span class="clock-badge readout-toss-count">0 tosses</span>
                 </div>
-                <div class="clock-time readout-last-outcome" style="font-size: 1.35rem;">Heads (H)</div>
-                <p class="clock-subtext">Experienced Surprise: <strong class="readout-last-surprise"
-                    style="color:var(--text-primary);">0.000 nats</strong></p>
+                <div class="clock-time readout-last-outcome clock-time-sm">Heads (H)</div>
+                <p class="clock-subtext">Experienced Surprise: <strong class="readout-last-surprise text-primary">0.000 nats</strong></p>
               </div>
 
-              <div class="control-item" style="margin-bottom: 0.85rem;">
+              <div class="control-item control-item-spaced">
                 <div class="control-header">
                   <span>Probability of Heads: Pr(X = H)</span>
                   <span class="control-val cyan val-prob">100% (1.00)</span>
                 </div>
                 <input type="range" class="range-slider slider-prob" min="0" max="100" value="100">
-                <div class="preset-chips" style="margin-top: 0.4rem;">
+                <div class="preset-chips preset-chips-spaced">
                   <button class="chip-btn chip-prob active" data-p="1.0">Certain H (p=1)</button>
                   <button class="chip-btn chip-prob" data-p="0.5">Fair Coin (p=0.5)</button>
                   <button class="chip-btn chip-prob" data-p="0.0">Certain T (p=0)</button>
@@ -147,11 +147,11 @@
               </div>
             </div>
 
-            <div class="toolbar-bottom" style="padding-top: 0.75rem; display: flex; gap: 0.5rem;">
-              <button class="btn-primary btn-toss" style="flex: 1;">
+            <div class="toolbar-bottom is-tight">
+              <button class="btn-primary btn-toss flex-1">
                 <span>Flip Coin</span>
               </button>
-              <button class="btn-secondary btn-auto-toss" style="flex: 1;">
+              <button class="btn-secondary btn-auto-toss flex-1">
                 <span>▶</span><span>Auto Flip</span>
               </button>
             </div>
@@ -168,29 +168,29 @@
         If we use <em>X</em> to denote a random variable which records the outcome of a coin toss, then <em>X</em> takes
         values in {<em>H</em>, <em>T</em>}. Then:
       </p>
-      <p style="text-align: center; margin: 1.25rem 0; font-size: 1.1rem;">
+      <p class="prose-equation">
         <span class="math-badge">Pr(X = H) = p</span> &nbsp;&nbsp;&nbsp;&nbsp; and &nbsp;&nbsp;&nbsp;&nbsp; <span
           class="math-badge">Pr(X = T) = 1 − p</span>
       </p>
 
-      <div style="margin: 1.5rem 0; overflow-x: auto;">
-        <table style="width: 100%; max-width: 440px; margin: 0 auto; border-collapse: collapse; font-size: 0.95rem;">
+      <div class="data-table-wrap">
+        <table class="data-table data-table-sm">
           <thead>
-            <tr style="border-bottom: 2px solid var(--border-medium); background: var(--bg-card-subtle);">
-              <th style="padding: 0.65rem 1rem; text-align: left;"><em>X</em></th>
-              <th style="padding: 0.65rem 1rem; text-align: right;">Pr(<em>X</em>)</th>
+            <tr>
+              <th><em>X</em></th>
+              <th class="text-right">Pr(<em>X</em>)</th>
             </tr>
           </thead>
           <tbody>
-            <tr style="border-bottom: 1px solid var(--border-subtle);">
-              <td style="padding: 0.65rem 1rem; font-weight: 700;"><em>H</em></td>
-              <td style="padding: 0.65rem 1rem; text-align: right; color: var(--color-time); font-weight: 600;">
+            <tr>
+              <td class="font-bold"><em>H</em></td>
+              <td class="text-right font-semibold text-time">
                 <em>p</em>
               </td>
             </tr>
-            <tr style="border-bottom: 1px solid var(--border-subtle);">
-              <td style="padding: 0.65rem 1rem; font-weight: 700;"><em>T</em></td>
-              <td style="padding: 0.65rem 1rem; text-align: right; color: var(--color-space); font-weight: 600;">1 −
+            <tr>
+              <td class="font-bold"><em>T</em></td>
+              <td class="text-right font-semibold text-space">1 −
                 <em>p</em>
               </td>
             </tr>
@@ -251,35 +251,34 @@
           </div>
           <div class="split-controls-col">
             <div>
-              <div class="twin-clocks-grid"
-                style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 0.85rem;">
+              <div class="twin-clocks-grid readout-grid-2 is-tight">
                 <div class="clock-card cyan">
                   <div class="clock-meta">
                     <span class="clock-label">Surprise S(H)</span>
                     <span class="clock-badge">p</span>
                   </div>
-                  <div class="clock-time readout-surprise-heads" style="font-size: 1.15rem; color:var(--color-time);">
+                  <div class="clock-time readout-surprise-heads clock-time-sm text-time">
                     0.223 nats</div>
                   <p class="clock-subtext">If coin lands Heads.</p>
                 </div>
-                <div class="clock-card" style="border-left: 3px solid var(--color-space);">
+                <div class="clock-card amber">
                   <div class="clock-meta">
-                    <span class="clock-label" style="color:var(--color-space);">Surprise S(T)</span>
+                    <span class="clock-label text-space">Surprise S(T)</span>
                     <span class="clock-badge">1 − p</span>
                   </div>
-                  <div class="clock-time readout-surprise-tails" style="font-size: 1.15rem; color:var(--color-space);">
+                  <div class="clock-time readout-surprise-tails clock-time-sm text-space">
                     1.609 nats</div>
                   <p class="clock-subtext">If coin lands Tails.</p>
                 </div>
               </div>
 
-              <div class="control-item" style="margin-bottom: 0.85rem;">
+              <div class="control-item control-item-spaced">
                 <div class="control-header">
                   <span>Selected Probability (p)</span>
                   <span class="control-val cyan val-prob">0.80</span>
                 </div>
                 <input type="range" class="range-slider slider-prob" min="1" max="99" value="80">
-                <div class="preset-chips" style="margin-top: 0.4rem;">
+                <div class="preset-chips preset-chips-spaced">
                   <button class="chip-btn chip-prob" data-p="0.10">Rare (p=0.10)</button>
                   <button class="chip-btn chip-prob" data-p="0.50">Fair (p=0.50)</button>
                   <button class="chip-btn chip-prob active" data-p="0.80">Likely (p=0.80)</button>
@@ -287,9 +286,8 @@
                 </div>
               </div>
             </div>
-            <div class="toolbar-bottom" style="padding-top: 0.75rem;">
-              <div
-                style="font-family: var(--font-mono); font-size: 0.85rem; width: 100%; text-align: center; color: var(--text-secondary);">
+            <div class="toolbar-bottom">
+              <div class="mono-readout math-badge-full">
                 S(p) = −ln(p) &nbsp;•&nbsp; S(1.0) = 0.000 nats
               </div>
             </div>
@@ -307,29 +305,29 @@
         • A surprise <span class="math-badge">S(T) = ln(1/(1−p))</span> whenever it shows up Tails.
       </p>
 
-      <div style="margin: 1.5rem 0; overflow-x: auto;">
-        <table style="width: 100%; max-width: 480px; margin: 0 auto; border-collapse: collapse; font-size: 0.95rem;">
+      <div class="data-table-wrap">
+        <table class="data-table data-table-sm">
           <thead>
-            <tr style="border-bottom: 2px solid var(--border-medium); background: var(--bg-card-subtle);">
-              <th style="padding: 0.65rem 1rem; text-align: left;"><em>X</em></th>
-              <th style="padding: 0.65rem 1rem; text-align: center;">Pr(<em>X</em>)</th>
-              <th style="padding: 0.65rem 1rem; text-align: right;"><em>S</em>(<em>X</em>) [nats]</th>
+            <tr>
+              <th><em>X</em></th>
+              <th class="text-center">Pr(<em>X</em>)</th>
+              <th class="text-right"><em>S</em>(<em>X</em>) [nats]</th>
             </tr>
           </thead>
           <tbody>
-            <tr style="border-bottom: 1px solid var(--border-subtle);">
-              <td style="padding: 0.65rem 1rem; font-weight: 700;"><em>H</em></td>
-              <td style="padding: 0.65rem 1rem; text-align: center; color: var(--color-time); font-weight: 600;">
+            <tr>
+              <td class="font-bold"><em>H</em></td>
+              <td class="text-center font-semibold text-time">
                 <em>p</em>
               </td>
-              <td style="padding: 0.65rem 1rem; text-align: right; font-weight: 600;">ln(1/<em>p</em>)</td>
+              <td class="text-right font-semibold">ln(1/<em>p</em>)</td>
             </tr>
-            <tr style="border-bottom: 1px solid var(--border-subtle);">
-              <td style="padding: 0.65rem 1rem; font-weight: 700;"><em>T</em></td>
-              <td style="padding: 0.65rem 1rem; text-align: center; color: var(--color-space); font-weight: 600;">1 −
+            <tr>
+              <td class="font-bold"><em>T</em></td>
+              <td class="text-center font-semibold text-space">1 −
                 <em>p</em>
               </td>
-              <td style="padding: 0.65rem 1rem; text-align: right; font-weight: 600;">ln(1/(1−<em>p</em>))</td>
+              <td class="text-right font-semibold">ln(1/(1−<em>p</em>))</td>
             </tr>
           </tbody>
         </table>
@@ -344,8 +342,8 @@
       <p>
         To calculate the average surprise, we use the <strong>expected value</strong> of a discrete random variable:
       </p>
-      <p style="text-align: center; margin: 1.25rem 0; font-size: 1.15rem; font-weight: 600;">
-        <span class="math-badge" style="font-size: 1.05rem; padding: 0.35rem 0.8rem;">E[Y] = ∑ y · Pr(Y = y)</span>
+      <p class="prose-equation font-semibold">
+        <span class="math-badge math-badge-lg">E[Y] = ∑ y · Pr(Y = y)</span>
       </p>
       <p>
         Applying this to the surprise variable <em>S</em>(<em>X</em>):
@@ -357,7 +355,7 @@
         <div class="formula-body">
           E[ <em>S</em>(<em>X</em>) ] = <em>p</em> · ln( 1 / <em>p</em> ) + (1 − <em>p</em>) · ln( 1 / (1 − <em>p</em>)
           )
-          <div style="margin-top: 0.5rem; color: var(--color-time); font-weight: 700;">
+          <div class="footer-links font-bold text-time">
             ⟹ <em>H</em>(<em>X</em>) = − [ <em>p</em> · ln(<em>p</em>) + (1 − <em>p</em>) · ln(1 − <em>p</em>) ]
             &nbsp;[nats]
           </div>
@@ -395,46 +393,46 @@
         The table below shows how entropy varies with probability:
       </p>
 
-      <div style="margin: 1.5rem 0; overflow-x: auto;">
-        <table style="width: 100%; max-width: 500px; margin: 0 auto; border-collapse: collapse; font-size: 0.95rem;">
+      <div class="data-table-wrap">
+        <table class="data-table data-table-sm">
           <thead>
-            <tr style="border-bottom: 2px solid var(--border-medium); background: var(--bg-card-subtle);">
-              <th style="padding: 0.65rem 1rem; text-align: center;">Probability (<em>p</em>)</th>
-              <th style="padding: 0.65rem 1rem; text-align: center;">Entropy (nats)</th>
-              <th style="padding: 0.65rem 1rem; text-align: left;">System State</th>
+            <tr>
+              <th class="text-center">Probability (<em>p</em>)</th>
+              <th class="text-center">Entropy (nats)</th>
+              <th>System State</th>
             </tr>
           </thead>
           <tbody>
-            <tr style="border-bottom: 1px solid var(--border-subtle);">
-              <td style="padding: 0.65rem 1rem; text-align: center; font-weight: 700;">0.0</td>
-              <td style="padding: 0.65rem 1rem; text-align: center; color: var(--color-emerald); font-weight: 700;">
+            <tr>
+              <td class="text-center font-bold">0.0</td>
+              <td class="text-center font-bold text-emerald">
                 0.000</td>
-              <td style="padding: 0.65rem 1rem; font-size: 0.88rem; color: var(--text-muted);">Certain Tails (Zero
+              <td class="cell-muted">Certain Tails (Zero
                 Chaos)</td>
             </tr>
-            <tr style="border-bottom: 1px solid var(--border-subtle);">
-              <td style="padding: 0.65rem 1rem; text-align: center; font-weight: 700;">0.1</td>
-              <td style="padding: 0.65rem 1rem; text-align: center;">0.325</td>
-              <td style="padding: 0.65rem 1rem; font-size: 0.88rem; color: var(--text-muted);">Biased (Low Chaos)</td>
+            <tr>
+              <td class="text-center font-bold">0.1</td>
+              <td class="text-center">0.325</td>
+              <td class="cell-muted">Biased (Low Chaos)</td>
             </tr>
-            <tr style="border-bottom: 1px solid var(--border-subtle); background: rgba(9, 105, 218, 0.05);">
-              <td style="padding: 0.65rem 1rem; text-align: center; font-weight: 700; color: var(--color-time);">0.5
+            <tr class="row-highlight">
+              <td class="text-center font-bold text-time">0.5
               </td>
-              <td style="padding: 0.65rem 1rem; text-align: center; font-weight: 700; color: var(--color-time);">0.693
+              <td class="text-center font-bold text-time">0.693
               </td>
-              <td style="padding: 0.65rem 1rem; font-size: 0.88rem; font-weight: 700; color: var(--color-time);">Fair
+              <td class="cell-muted font-bold text-time">Fair
                 Coin (Maximum Chaos)</td>
             </tr>
-            <tr style="border-bottom: 1px solid var(--border-subtle);">
-              <td style="padding: 0.65rem 1rem; text-align: center; font-weight: 700;">0.9</td>
-              <td style="padding: 0.65rem 1rem; text-align: center;">0.325</td>
-              <td style="padding: 0.65rem 1rem; font-size: 0.88rem; color: var(--text-muted);">Biased (Low Chaos)</td>
+            <tr>
+              <td class="text-center font-bold">0.9</td>
+              <td class="text-center">0.325</td>
+              <td class="cell-muted">Biased (Low Chaos)</td>
             </tr>
-            <tr style="border-bottom: 1px solid var(--border-subtle);">
-              <td style="padding: 0.65rem 1rem; text-align: center; font-weight: 700;">1.0</td>
-              <td style="padding: 0.65rem 1rem; text-align: center; color: var(--color-emerald); font-weight: 700;">
+            <tr>
+              <td class="text-center font-bold">1.0</td>
+              <td class="text-center font-bold text-emerald">
                 0.000</td>
-              <td style="padding: 0.65rem 1rem; font-size: 0.88rem; color: var(--text-muted);">Certain Heads (Zero
+              <td class="cell-muted">Certain Heads (Zero
                 Chaos)</td>
             </tr>
           </tbody>
@@ -460,23 +458,23 @@
           </div>
           <div class="split-controls-col">
             <div>
-              <div class="clock-card cyan" style="margin-bottom: 0.85rem;">
+              <div class="clock-card cyan control-item-spaced">
                 <div class="clock-meta">
                   <span class="clock-label">Total System Entropy H(X)</span>
                   <span class="clock-badge">Expected Surprise</span>
                 </div>
-                <div class="clock-time readout-entropy" style="font-size: 1.5rem; color:var(--color-time);">0.693 nats
+                <div class="clock-time readout-entropy clock-time-sm text-time">0.693 nats
                 </div>
                 <p class="clock-subtext readout-status">Maximum Chaos (Peak Uncertainty)</p>
               </div>
 
-              <div class="control-item" style="margin-bottom: 0.85rem;">
+              <div class="control-item control-item-spaced">
                 <div class="control-header">
                   <span>Probability of Heads (p)</span>
                   <span class="control-val cyan val-prob">0.50</span>
                 </div>
                 <input type="range" class="range-slider slider-prob" min="0" max="100" value="50">
-                <div class="preset-chips" style="margin-top: 0.4rem;">
+                <div class="preset-chips preset-chips-spaced">
                   <button class="chip-btn chip-prob" data-p="0.0">p = 0.0</button>
                   <button class="chip-btn chip-prob" data-p="0.1">p = 0.1</button>
                   <button class="chip-btn chip-prob active" data-p="0.5">p = 0.5 (Fair)</button>
@@ -485,12 +483,11 @@
                 </div>
               </div>
             </div>
-            <div class="toolbar-bottom"
-              style="padding-top: 0.75rem; display: flex; align-items: center; justify-content: space-between;">
+            <div class="toolbar-bottom">
               <button class="btn-primary btn-play">
                 <span>▶</span><span>Auto Sweep</span>
               </button>
-              <div style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-secondary);">
+              <div class="mono-readout">
                 H = −∑ p · ln(p)
               </div>
             </div>
@@ -527,7 +524,7 @@
       <p>
         Suppose the book can be in one of four locations:
       </p>
-      <p style="text-align: center; margin: 1.25rem 0; font-size: 1.05rem;">
+      <p class="prose-equation">
         <strong>1. Bookshelf</strong> &nbsp;•&nbsp;
         <strong>2. Under Sofa</strong> &nbsp;•&nbsp;
         <strong>3. Kitchen</strong> &nbsp;•&nbsp;
@@ -582,43 +579,40 @@
           </div>
           <div class="split-controls-col">
             <div>
-              <div class="twin-clocks-grid"
-                style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 0.85rem;">
+              <div class="twin-clocks-grid readout-grid-2 is-tight">
                 <div class="clock-card cyan">
                   <div class="clock-meta">
                     <span class="clock-label">Current Entropy</span>
                     <span class="clock-badge">H</span>
                   </div>
-                  <div class="clock-time readout-household-entropy"
-                    style="font-size: 1.25rem; color:var(--color-time);">1.386 nats</div>
+                  <div class="clock-time readout-household-entropy clock-time-sm text-time">1.386 nats</div>
                   <p class="clock-subtext">Sum of state contributions.</p>
                 </div>
-                <div class="clock-card" style="border-left: 3px solid var(--color-space);">
+                <div class="clock-card amber">
                   <div class="clock-meta">
-                    <span class="clock-label" style="color:var(--color-space);">Max Possible</span>
+                    <span class="clock-label text-space">Max Possible</span>
                     <span class="clock-badge">ln(4)</span>
                   </div>
-                  <div class="clock-time readout-max-household-entropy"
-                    style="font-size: 1.25rem; color:var(--color-space);">1.386 nats</div>
+                  <div class="clock-time readout-max-household-entropy clock-time-sm text-space">1.386 nats</div>
                   <p class="clock-subtext">Uniform limit.</p>
                 </div>
               </div>
 
-              <div class="control-item" style="margin-bottom: 0.65rem;">
+              <div class="control-item control-item-spaced">
                 <div class="control-header">
                   <span>Tracked Item</span>
                 </div>
-                <div class="preset-chips" style="margin-top: 0.25rem;">
+                <div class="preset-chips preset-chips-spaced">
                   <button class="chip-btn btn-item-toggle active" data-item="book">Object: Book</button>
                   <button class="chip-btn btn-item-toggle" data-item="pan">Object: Pan</button>
                 </div>
               </div>
 
-              <div class="control-item" style="margin-bottom: 0.85rem;">
+              <div class="control-item control-item-spaced">
                 <div class="control-header">
                   <span>Distribution Presets</span>
                 </div>
-                <div class="preset-chips" style="margin-top: 0.3rem;">
+                <div class="preset-chips preset-chips-spaced">
                   <button class="chip-btn btn-room-preset active" data-preset="chaotic">Uniform (25% each)</button>
                   <button class="chip-btn btn-room-preset" data-preset="orderly">Orderly (94% Bookshelf)</button>
                   <button class="chip-btn btn-room-preset" data-preset="sofa">Under Sofa (100%)</button>
@@ -628,20 +622,17 @@
               <div class="sliders-outcome-list household-sliders-list"></div>
 
               <!-- Live Component Decomposition Display -->
-              <div class="entropy-decomposition-card"
-                style="margin-top: 0.85rem; padding: 0.85rem 1rem; background: var(--bg-card-subtle); border: 1px solid var(--border-subtle); border-radius: 8px;">
-                <div
-                  style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 0.35rem;">
+              <div class="entropy-decomposition-card decomp-box">
+                <div class="decomp-box-title">
                   Live Component Summation: H(X) = ∑ p · S(p)
                 </div>
-                <div class="readout-decomposition-formula"
-                  style="font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.6; color: var(--text-primary); word-break: break-word;">
+                <div class="readout-decomposition-formula decomp-box-body">
                   <!-- Populated dynamically by post-04.js -->
                 </div>
               </div>
             </div>
-            <div class="toolbar-bottom" style="padding-top: 0.75rem;">
-              <div class="readout-household-status" style="width: 100%; text-align: center; font-size: 0.88rem;">
+            <div class="toolbar-bottom">
+              <div class="readout-household-status">
                 Uniform distribution maximizes entropy across the house (ln 4 ≈ 1.386 nats)
               </div>
             </div>
@@ -679,14 +670,11 @@
     </article>
 
     <!-- Post Article Footer Navigation -->
-    <footer class="article-footer-nav"
-      style="margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-      <a href="../index.html" class="footer-nav-btn"
-        style="text-decoration: none; color: var(--text-secondary); font-weight: 600; font-size: 0.9rem;">
+    <footer class="article-footer-nav series-pager">
+      <a href="../index.html" class="footer-nav-btn pager-link">
         ← Back to Series Hub
       </a>
-      <span class="footer-nav-btn"
-        style="opacity: 0.6; cursor: default; pointer-events: none; color: var(--text-muted); font-weight: 600; font-size: 0.9rem;">
+      <span class="footer-nav-btn pager-link is-disabled">
         Part 2: The Cost of False Beliefs (Coming Soon)
       </span>
     </footer>

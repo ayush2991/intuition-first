@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>The Boundaries of Causality: Inside the Cosmic Light Cone · Intuition First</title>
+    <link rel="stylesheet" href="../css/tokens.css" />
     <link rel="stylesheet" href="../css/style.css" />
     <meta
       name="description"
@@ -68,13 +69,8 @@
       <article class="editorial-prose">
         <p>
           In
-          <a
+          <a class="text-link-accent"
             href="01-motion-and-time.html"
-            style="
-              color: var(--color-time);
-              font-weight: 600;
-              text-decoration: underline;
-            "
             >Part 1</a
           >, we saw that sitting still in space devotes 100% of your motion to
           time, and any spatial speed is borrowed from that cosmic reservoir.
@@ -318,7 +314,7 @@
               </div>
             </div>
           </div>
-          <div class="canvas-viewport" style="padding: 1rem">
+          <div class="canvas-viewport canvas-viewport-padded">
             <div class="synthesis-grid">
               <!-- Panel 1: At Rest -->
               <div class="synthesis-panel-card">
@@ -530,7 +526,7 @@
               </div>
             </div>
           </div>
-          <div class="canvas-viewport" style="padding: 1rem">
+          <div class="canvas-viewport canvas-viewport-padded">
             <div id="expanding-circles-grid" class="expanding-circles-grid">
               <canvas class="circle-panel" data-t="0"></canvas>
               <canvas class="circle-panel" data-t="1"></canvas>
@@ -577,106 +573,49 @@
             </div>
             <!-- Right Column: Control Deck & Telemetry -->
             <div class="split-controls-col">
-              <div style="display: flex; flex-direction: column; gap: 0.85rem">
+              <div class="stack-md">
                 <!-- Telemetry Header -->
-                <div
-                  style="
-                    display: flex;
-                    align-items: center;
-                    justify-content: space-between;
-                    gap: 0.5rem;
-                    flex-wrap: wrap;
-                  "
+                <div class="toolbar-actions"
                 >
                   <div>
-                    <div
-                      style="
-                        font-family: var(--font-mono);
-                        font-size: 0.65rem;
-                        color: var(--text-muted);
-                        text-transform: uppercase;
-                        letter-spacing: 0.04em;
-                      "
+                    <div class="readout-mini-label"
                     >
                       CURRENT REGION
                     </div>
                     <div
-                      class="badge-region"
-                      style="
-                        font-family: var(--font-mono);
-                        font-weight: 750;
-                        font-size: 0.88rem;
-                        color: var(--color-time);
-                        margin-top: 0.15rem;
-                      "
+                      class="badge-region readout-mini-status"
                     >
                       CAUSAL FUTURE
                     </div>
                   </div>
                   <button
-                    class="btn-primary btn-play-3d"
-                    style="padding: 0.35rem 0.75rem; font-size: 0.75rem"
+                    class="btn-primary btn-play-3d btn-compact"
                   >
                     <span>▶</span><span>Auto Sweep</span>
                   </button>
                 </div>
 
                 <!-- Metric Cards -->
-                <div
-                  style="
-                    display: grid;
-                    grid-template-columns: 1fr 1fr;
-                    gap: 0.65rem;
-                    padding: 0.55rem 0.75rem;
-                    border-radius: 0.5rem;
-                    background: var(--bg-card-subtle);
-                    border: 1px solid var(--border-subtle);
-                  "
+                <div class="readout-summary-bar"
                 >
                   <div>
-                    <div
-                      style="
-                        font-family: var(--font-mono);
-                        font-size: 0.64rem;
-                        color: var(--text-muted);
-                        text-transform: uppercase;
-                      "
+                    <div class="readout-mini-label"
                     >
                       TIME SLICE ct
                     </div>
                     <div
-                      class="val-slice-time"
-                      style="
-                        font-family: var(--font-mono);
-                        font-weight: 700;
-                        font-size: 0.95rem;
-                        color: var(--text-primary);
-                        font-variant-numeric: tabular-nums;
-                      "
+                      class="val-slice-time readout-mini-val"
                     >
                       +0.40 c·t
                     </div>
                   </div>
                   <div>
-                    <div
-                      style="
-                        font-family: var(--font-mono);
-                        font-size: 0.64rem;
-                        color: var(--text-muted);
-                        text-transform: uppercase;
-                      "
+                    <div class="readout-mini-label"
                     >
                       WAVE RADIUS
                     </div>
                     <div
-                      class="val-wave-radius"
-                      style="
-                        font-family: var(--font-mono);
-                        font-weight: 700;
-                        font-size: 0.95rem;
-                        color: var(--color-photon);
-                        font-variant-numeric: tabular-nums;
-                      "
+                      class="val-wave-radius readout-mini-val text-photon"
                     >
                       0.40
                     </div>
@@ -697,7 +636,7 @@
                     step="0.02"
                     value="0.4"
                   />
-                  <div class="preset-chips" style="margin-top: 0.25rem">
+                  <div class="preset-chips preset-chips-spaced">
                     <button
                       class="chip-btn preset-slice-btn"
                       data-slice="-0.75"
@@ -775,29 +714,16 @@
                     </button>
                   </div>
                   <button
-                    class="btn-secondary btn-reset-view"
-                    style="padding: 0.25rem 0.55rem; font-size: 0.72rem"
+                    class="btn-secondary btn-reset-view btn-compact"
                   >
                     Reset View
                   </button>
                 </div>
               </div>
 
-              <div
-                style="
-                  border-top: 1px solid var(--border-subtle);
-                  padding-top: 0.5rem;
-                  display: flex;
-                  align-items: center;
-                  justify-content: space-between;
-                "
+              <div class="toolbar-bottom"
               >
-                <span
-                  style="
-                    font-family: var(--font-mono);
-                    font-size: 0.68rem;
-                    color: var(--text-muted);
-                  "
+                <span class="readout-mini-label"
                 >
                   Drag canvas or scrub sliders to rotate
                 </span>
@@ -1293,10 +1219,7 @@
         <h2>4. The Angle of "Now"</h2>
         <p>
           In
-          <strong
-            style="
-              color: var(--color-time);
-            "
+          <strong class="text-time"
             >Part 3: The Angle of “Now”: Slicing the Spacetime Loaf</strong
           > (Coming Soon), we explore:
         </p>
@@ -1380,7 +1303,7 @@
           <a href="01-motion-and-time.html" class="btn-secondary">
             ← Part 1: Borrowed Seconds: Moving Through Time
           </a>
-          <span class="btn-primary" style="opacity: 0.6; cursor: default; pointer-events: none;">
+          <span class="btn-primary is-disabled">
             Part 3: The Angle of “Now” (Coming Soon)
           </span>
         </div>
@@ -1406,7 +1329,7 @@
           <strong>Intuition First</strong> · An Explorable Science &amp;
           Mathematics Series by Aayush Agarwal
         </p>
-        <p style="margin-top: 0.5rem">
+        <p class="footer-links">
           <a href="../index.html">Series Home</a> ·
           <a href="01-motion-and-time.html">Part 1: Borrowed Seconds</a> ·
           <a

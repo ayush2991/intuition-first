@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Echoes in Time: The Intuition Behind Moving-Average Models · Intuition First</title>
+  <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/style.css">
   <meta name="description"
     content="Why do some systems remember their past while others forget in an instant? Discover how random shocks, corporate vesting schedules, and finite memory windows carve the shape of moving-average processes.">
@@ -106,98 +107,98 @@
         schedule. How does your total inventory of unvested shares, <span class="math-badge">U(t)</span>, evolve over time?
       </p>
 
-      <div style="margin: 1.5rem 0; overflow-x: auto;">
-        <table style="width: 100%; max-width: 680px; margin: 0 auto; border-collapse: collapse; font-size: 0.9rem;">
+      <div class="data-table-wrap">
+        <table class="data-table data-table-md data-table-compact">
           <thead>
-            <tr style="border-bottom: 2px solid var(--border-medium); background: var(--bg-card-subtle);">
-              <th style="padding: 0.65rem 0.8rem; text-align: left;">Award</th>
-              <th style="padding: 0.65rem 0.8rem; text-align: center;">Y1</th>
-              <th style="padding: 0.65rem 0.8rem; text-align: center;">Y2</th>
-              <th style="padding: 0.65rem 0.8rem; text-align: center;">Y3</th>
-              <th style="padding: 0.65rem 0.8rem; text-align: center;">Y4</th>
-              <th style="padding: 0.65rem 0.8rem; text-align: center;">Y5</th>
-              <th style="padding: 0.65rem 0.8rem; text-align: center;">Y6</th>
-              <th style="padding: 0.65rem 0.8rem; text-align: center;">Y7</th>
-              <th style="padding: 0.65rem 0.8rem; text-align: center;">Y8</th>
+            <tr>
+              <th>Award</th>
+              <th class="text-center">Y1</th>
+              <th class="text-center">Y2</th>
+              <th class="text-center">Y3</th>
+              <th class="text-center">Y4</th>
+              <th class="text-center">Y5</th>
+              <th class="text-center">Y6</th>
+              <th class="text-center">Y7</th>
+              <th class="text-center">Y8</th>
             </tr>
           </thead>
           <tbody>
-            <tr style="border-bottom: 1px solid var(--border-subtle);">
-              <td style="padding: 0.5rem 0.8rem; font-weight: 600;">A(1)</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">100</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">75</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">50</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">25</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center; color: var(--text-faint);">0</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">—</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">—</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">—</td>
+            <tr>
+              <td class="font-semibold">A(1)</td>
+              <td class="text-center">100</td>
+              <td class="text-center">75</td>
+              <td class="text-center">50</td>
+              <td class="text-center">25</td>
+              <td class="text-center text-faint">0</td>
+              <td class="text-center">—</td>
+              <td class="text-center">—</td>
+              <td class="text-center">—</td>
             </tr>
-            <tr style="border-bottom: 1px solid var(--border-subtle);">
-              <td style="padding: 0.5rem 0.8rem; font-weight: 600;">A(2)</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">—</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">100</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">75</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">50</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">25</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center; color: var(--text-faint);">0</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">—</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">—</td>
+            <tr>
+              <td class="font-semibold">A(2)</td>
+              <td class="text-center">—</td>
+              <td class="text-center">100</td>
+              <td class="text-center">75</td>
+              <td class="text-center">50</td>
+              <td class="text-center">25</td>
+              <td class="text-center text-faint">0</td>
+              <td class="text-center">—</td>
+              <td class="text-center">—</td>
             </tr>
-            <tr style="border-bottom: 1px solid var(--border-subtle);">
-              <td style="padding: 0.5rem 0.8rem; font-weight: 600;">A(3)</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">—</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">—</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">100</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">75</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">50</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">25</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center; color: var(--text-faint);">0</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">—</td>
+            <tr>
+              <td class="font-semibold">A(3)</td>
+              <td class="text-center">—</td>
+              <td class="text-center">—</td>
+              <td class="text-center">100</td>
+              <td class="text-center">75</td>
+              <td class="text-center">50</td>
+              <td class="text-center">25</td>
+              <td class="text-center text-faint">0</td>
+              <td class="text-center">—</td>
             </tr>
-            <tr style="border-bottom: 1px solid var(--border-subtle);">
-              <td style="padding: 0.5rem 0.8rem; font-weight: 600;">A(4)</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">—</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">—</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">—</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">100</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">75</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">50</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">25</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center; color: var(--text-faint);">0</td>
+            <tr>
+              <td class="font-semibold">A(4)</td>
+              <td class="text-center">—</td>
+              <td class="text-center">—</td>
+              <td class="text-center">—</td>
+              <td class="text-center">100</td>
+              <td class="text-center">75</td>
+              <td class="text-center">50</td>
+              <td class="text-center">25</td>
+              <td class="text-center text-faint">0</td>
             </tr>
-            <tr style="border-bottom: 1px solid var(--border-subtle);">
-              <td style="padding: 0.5rem 0.8rem; font-weight: 600;">A(5)</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">—</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">—</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">—</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">—</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">100</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">75</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">50</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">25</td>
+            <tr>
+              <td class="font-semibold">A(5)</td>
+              <td class="text-center">—</td>
+              <td class="text-center">—</td>
+              <td class="text-center">—</td>
+              <td class="text-center">—</td>
+              <td class="text-center">100</td>
+              <td class="text-center">75</td>
+              <td class="text-center">50</td>
+              <td class="text-center">25</td>
             </tr>
-            <tr style="border-bottom: 1px solid var(--border-subtle);">
-              <td style="padding: 0.5rem 0.8rem; font-weight: 600;">A(6)</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">—</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">—</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">—</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">—</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">—</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">100</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">75</td>
-              <td style="padding: 0.5rem 0.8rem; text-align: center;">50</td>
+            <tr>
+              <td class="font-semibold">A(6)</td>
+              <td class="text-center">—</td>
+              <td class="text-center">—</td>
+              <td class="text-center">—</td>
+              <td class="text-center">—</td>
+              <td class="text-center">—</td>
+              <td class="text-center">100</td>
+              <td class="text-center">75</td>
+              <td class="text-center">50</td>
             </tr>
-            <tr style="border-bottom: 2px solid var(--border-medium); background: var(--bg-card-subtle);">
-              <td style="padding: 0.65rem 0.8rem; font-weight: 700; color: var(--color-time);">Total U(t)</td>
-              <td style="padding: 0.65rem 0.8rem; text-align: center; font-weight: 700;">100</td>
-              <td style="padding: 0.65rem 0.8rem; text-align: center; font-weight: 700;">175</td>
-              <td style="padding: 0.65rem 0.8rem; text-align: center; font-weight: 700;">225</td>
-              <td style="padding: 0.65rem 0.8rem; text-align: center; font-weight: 700; color: var(--color-emerald);">250</td>
-              <td style="padding: 0.65rem 0.8rem; text-align: center; font-weight: 700; color: var(--color-emerald);">250</td>
-              <td style="padding: 0.65rem 0.8rem; text-align: center; font-weight: 700; color: var(--color-emerald);">250</td>
-              <td style="padding: 0.65rem 0.8rem; text-align: center; font-weight: 700; color: var(--color-emerald);">250</td>
-              <td style="padding: 0.65rem 0.8rem; text-align: center; font-weight: 700; color: var(--color-emerald);">250</td>
+            <tr>
+              <td class="font-bold text-time">Total U(t)</td>
+              <td class="text-center font-bold">100</td>
+              <td class="text-center font-bold">175</td>
+              <td class="text-center font-bold">225</td>
+              <td class="text-center font-bold text-emerald">250</td>
+              <td class="text-center font-bold text-emerald">250</td>
+              <td class="text-center font-bold text-emerald">250</td>
+              <td class="text-center font-bold text-emerald">250</td>
+              <td class="text-center font-bold text-emerald">250</td>
             </tr>
           </tbody>
         </table>
@@ -232,46 +233,46 @@
         </div>
         <div class="artifact-split">
           <div class="split-canvas-col">
-            <canvas style="height: 380px;"></canvas>
+            <canvas class="canvas-default"></canvas>
           </div>
           <div class="split-controls-col">
             <div>
-              <div class="clock-card" style="margin-bottom: 0.85rem; border-left: 3px solid var(--color-time);">
+              <div class="clock-card cyan clock-card-spaced">
                 <div class="clock-meta">
                   <span class="clock-label">Active Ledger Status</span>
                   <span class="clock-badge readout-ramp-badge">Ramping Up</span>
                 </div>
-                <div class="clock-time readout-total-unvested" style="font-size: 1.45rem; color: var(--color-time);">
+                <div class="clock-time readout-total-unvested clock-time-sm text-time">
                   250 shares
                 </div>
-                <p class="clock-subtext">Current Year: <strong class="readout-current-year" style="color:var(--text-primary);">Y4</strong> · Equilibrium Target: <strong class="readout-equilibrium-target" style="color:var(--color-emerald);">250 shares</strong></p>
+                <p class="clock-subtext">Current Year: <strong class="readout-current-year text-primary">Y4</strong> · Equilibrium Target: <strong class="readout-equilibrium-target text-emerald">250 shares</strong></p>
               </div>
 
-              <div class="control-item" style="margin-bottom: 0.75rem;">
+              <div class="control-item control-item-spaced">
                 <div class="control-header">
                   <span>Time Step (Years):</span>
-                  <span class="control-val val-year" style="color: var(--color-time);">Year 4</span>
+                  <span class="control-val val-year text-time">Year 4</span>
                 </div>
                 <input type="range" class="range-slider slider-year" min="1" max="10" step="1" value="4" />
               </div>
 
-              <div class="control-item" style="margin-bottom: 0.75rem;">
+              <div class="control-item control-item-spaced">
                 <div class="control-header">
                   <span>Annual Grant Size C:</span>
-                  <span class="control-val val-grant" style="color: var(--color-space);">100 shares</span>
+                  <span class="control-val val-grant text-space">100 shares</span>
                 </div>
                 <input type="range" class="range-slider slider-grant" min="50" max="200" step="10" value="100" />
               </div>
 
-              <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
-                <button type="button" class="btn-primary btn-play" style="flex: 1;">
+              <div class="row-gap-sm">
+                <button type="button" class="btn-primary btn-play flex-1">
                   <span>▶</span><span>Auto Play</span>
                 </button>
                 <button type="button" class="btn-secondary btn-reset">Reset</button>
               </div>
 
-              <div style="background: var(--bg-card-subtle); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 0.75rem;">
-                <div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 0.4rem;">
+              <div class="decomp-box">
+                <div class="decomp-box-title">
                   Contributing Grant Cohorts
                 </div>
                 <div class="readout-cohorts-list"></div>
@@ -351,32 +352,32 @@
               <span>ANNUAL STOCK AWARDS A(t)</span>
               <span class="canvas-col-tag">Input Stream</span>
             </div>
-            <canvas class="canvas-awards" style="height: 300px;"></canvas>
+            <canvas class="canvas-awards canvas-md"></canvas>
           </div>
           <div class="canvas-col">
             <div class="canvas-col-header">
               <span>UNVESTED INVENTORY U(t)</span>
               <span class="canvas-col-tag">Output Process</span>
             </div>
-            <canvas class="canvas-portfolio" style="height: 300px;"></canvas>
+            <canvas class="canvas-portfolio canvas-md"></canvas>
           </div>
         </div>
         <div class="artifact-controls-deck">
           <div class="controls-strip">
-            <div class="twin-clocks-panel" style="flex-shrink: 0; border-top: none; padding: 0; background: transparent;">
-              <div class="clock-card" style="padding: 0.5rem 0.75rem;">
+            <div class="twin-clocks-panel flex-shrink-0 toolbar-bottom-flush">
+              <div class="clock-card clock-card-compact">
                 <div class="clock-meta"><span class="clock-label">Shock Magnitude</span></div>
-                <div class="clock-time readout-shock-delta" style="font-size: 1.2rem; color: var(--color-danger);">-80 shares</div>
+                <div class="clock-time readout-shock-delta clock-time-sm text-danger">-80 shares</div>
               </div>
-              <div class="clock-card" style="padding: 0.5rem 0.75rem;">
+              <div class="clock-card clock-card-compact">
                 <div class="clock-meta"><span class="clock-label">Active Memory Window</span></div>
-                <div class="clock-time readout-active-window" style="font-size: 0.82rem; font-family: var(--font-mono); color: var(--color-space);">Y9 – Y12</div>
+                <div class="clock-time readout-active-window mono-readout text-space">Y9 – Y12</div>
               </div>
             </div>
-            <div class="control-item" style="flex: 1;">
+            <div class="control-item flex-1">
               <div class="control-header">
                 <span>Year 9 Stock Award A(9):</span>
-                <span class="control-val val-shock" style="color: var(--color-danger);">20 shares (-80)</span>
+                <span class="control-val val-shock text-danger">20 shares (-80)</span>
               </div>
               <input type="range" class="range-slider slider-shock" min="0" max="200" step="10" value="20" />
             </div>
@@ -484,36 +485,36 @@
         </div>
         <div class="artifact-split">
           <div class="split-canvas-col">
-            <canvas style="height: 420px;"></canvas>
+            <canvas class="canvas-split-h"></canvas>
           </div>
           <div class="split-controls-col">
             <div>
-              <div class="clock-card" style="margin-bottom: 0.85rem; border-left: 3px solid var(--color-emerald);">
+              <div class="clock-card emerald clock-card-spaced">
                 <div class="clock-meta">
                   <span class="clock-label">Portfolio Statistics</span>
                   <span class="clock-badge">Steady-State</span>
                 </div>
-                <div class="clock-time readout-sample-mean" style="font-size: 1.35rem; color: var(--color-emerald);">249.4 sh</div>
-                <p class="clock-subtext">Sample Std: <strong class="readout-sample-std" style="color:var(--text-primary);">27.4 sh</strong> · Theory Std: <strong class="readout-theoretical-std" style="color:var(--color-time);">27.4 sh</strong></p>
+                <div class="clock-time readout-sample-mean clock-time-sm text-emerald">249.4 sh</div>
+                <p class="clock-subtext">Sample Std: <strong class="readout-sample-std text-primary">27.4 sh</strong> · Theory Std: <strong class="readout-theoretical-std text-time">27.4 sh</strong></p>
               </div>
 
-              <div class="control-item" style="margin-bottom: 0.75rem;">
+              <div class="control-item control-item-spaced">
                 <div class="control-header">
                   <span>Baseline Award C:</span>
-                  <span class="control-val val-baseline-c" style="color: var(--color-danger);">100</span>
+                  <span class="control-val val-baseline-c text-danger">100</span>
                 </div>
                 <input type="range" class="range-slider slider-baseline-c" min="60" max="140" step="5" value="100" />
               </div>
 
-              <div class="control-item" style="margin-bottom: 0.75rem;">
+              <div class="control-item control-item-spaced">
                 <div class="control-header">
                   <span>Shock Volatility σ:</span>
-                  <span class="control-val val-sigma" style="color: var(--color-space);">20</span>
+                  <span class="control-val val-sigma text-space">20</span>
                 </div>
                 <input type="range" class="range-slider slider-sigma" min="5" max="35" step="1" value="20" />
               </div>
 
-              <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1rem;">
+              <div class="stack-sm stack-spaced">
                 <button type="button" class="btn-primary btn-reseed">🎲 Re-roll Shocks</button>
                 <button type="button" class="btn-secondary btn-toggle-transient">Hide Initial Ramp-Up (t &lt; 4)</button>
               </div>
@@ -639,59 +640,59 @@
               <span>TIME SERIES REALIZATION X_t</span>
               <span class="canvas-col-tag">N = 80 Steps</span>
             </div>
-            <canvas class="canvas-ma-series" style="height: 320px;"></canvas>
+            <canvas class="canvas-ma-series canvas-md"></canvas>
           </div>
           <div class="canvas-col">
             <div class="canvas-col-header">
               <span>AUTOCORRELATION FUNCTION (ACF)</span>
               <span class="canvas-col-tag">Sample vs Theoretical</span>
             </div>
-            <canvas class="canvas-ma-acf" style="height: 320px;"></canvas>
+            <canvas class="canvas-ma-acf canvas-md"></canvas>
           </div>
         </div>
         <div class="artifact-controls-deck">
           <div class="controls-strip">
-            <div class="twin-clocks-panel" style="flex-shrink: 0; border-top: none; padding: 0; background: transparent;">
-              <div class="clock-card" style="padding: 0.5rem 0.75rem;">
+            <div class="twin-clocks-panel flex-shrink-0 toolbar-bottom-flush">
+              <div class="clock-card clock-card-compact">
                 <div class="clock-meta"><span class="clock-label">Active Model</span></div>
-                <div class="clock-time readout-ma-order" style="font-size: 1.25rem; color: var(--color-time);">MA(3)</div>
+                <div class="clock-time readout-ma-order clock-time-sm text-time">MA(3)</div>
               </div>
-              <div class="clock-card" style="padding: 0.5rem 0.75rem;">
+              <div class="clock-card clock-card-compact">
                 <div class="clock-meta"><span class="clock-label">Diagnostic Cutoff</span></div>
-                <div class="clock-time readout-cutoff-lag" style="font-size: 0.85rem; font-family: var(--font-mono); color: var(--color-danger);">Lag k = 3</div>
+                <div class="clock-time readout-cutoff-lag mono-readout text-danger">Lag k = 3</div>
               </div>
             </div>
-            <div style="flex: 1; display: flex; flex-direction: column; gap: 0.4rem;">
+            <div class="flex-1 stack-sm">
               <div class="control-item">
                 <div class="control-header">
                   <span>Weight θ₁ (Lag 1):</span>
-                  <span class="control-val val-theta1" style="color: var(--color-space);">0.75</span>
+                  <span class="control-val val-theta1 text-space">0.75</span>
                 </div>
                 <input type="range" class="range-slider slider-theta1" min="-1" max="1" step="0.05" value="0.75" />
               </div>
               <div class="control-item row-theta2">
                 <div class="control-header">
                   <span>Weight θ₂ (Lag 2):</span>
-                  <span class="control-val val-theta2" style="color: var(--color-space);">0.50</span>
+                  <span class="control-val val-theta2 text-space">0.50</span>
                 </div>
                 <input type="range" class="range-slider slider-theta2" min="-1" max="1" step="0.05" value="0.50" />
               </div>
               <div class="control-item row-theta3">
                 <div class="control-header">
                   <span>Weight θ₃ (Lag 3):</span>
-                  <span class="control-val val-theta3" style="color: var(--color-space);">0.25</span>
+                  <span class="control-val val-theta3 text-space">0.25</span>
                 </div>
                 <input type="range" class="range-slider slider-theta3" min="-1" max="1" step="0.05" value="0.25" />
               </div>
-              <div class="control-item row-theta4" style="display: none;">
+              <div class="control-item row-theta4 is-hidden">
                 <div class="control-header">
                   <span>Weight θ₄ (Lag 4):</span>
-                  <span class="control-val val-theta4" style="color: var(--color-space);">0.20</span>
+                  <span class="control-val val-theta4 text-space">0.20</span>
                 </div>
                 <input type="range" class="range-slider slider-theta4" min="-1" max="1" step="0.05" value="0.20" />
               </div>
             </div>
-            <div style="flex-shrink: 0; display: flex; align-items: center;">
+            <div class="flex-shrink-0 flex-center">
               <button type="button" class="btn-primary btn-regenerate-ma">New Sample</button>
             </div>
           </div>
@@ -773,7 +774,7 @@
       <p>
         <strong>Intuition First</strong> · An Explorable Science &amp; Mathematics Series by Aayush Agarwal
       </p>
-      <p style="margin-top: 0.5rem">
+      <p class="footer-links">
         <a href="../index.html">Series Home</a> ·
         <a href="01-motion-and-time.html">Part 1: Borrowed Seconds</a> ·
         <a href="02-light-cone.html">Part 2: The Boundaries of Causality</a> ·

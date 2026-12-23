@@ -1083,14 +1083,14 @@
       if (readoutSpeed) readoutSpeed.innerText = 'v = ' + vFraction.toFixed(3) + ' c';
       if (readoutRear) {
         if (timeVal >= hits.tRear) {
-          readoutRear.innerHTML = hits.tRear.toFixed(2) + ' <span>s</span> <strong style="color:var(--color-time); font-size:0.72rem;">(HIT 1: EARLY)</strong>';
+          readoutRear.innerHTML = hits.tRear.toFixed(2) + ' <span>s</span> <strong class="text-time readout-hit-tag">(HIT 1: EARLY)</strong>';
         } else {
           readoutRear.innerHTML = timeVal.toFixed(2) + ' <span>s</span> (' + (hits.tRear - timeVal).toFixed(2) + 's away)';
         }
       }
       if (readoutFront) {
         if (timeVal >= hits.tFront) {
-          readoutFront.innerHTML = hits.tFront.toFixed(2) + ' <span>s</span> <strong style="color:var(--color-space); font-size:0.72rem;">(HIT 2: LATE)</strong>';
+          readoutFront.innerHTML = hits.tFront.toFixed(2) + ' <span>s</span> <strong class="text-space readout-hit-tag">(HIT 2: LATE)</strong>';
         } else {
           readoutFront.innerHTML = timeVal.toFixed(2) + ' <span>s</span> (chasing...)';
         }
@@ -1101,7 +1101,7 @@
         } else if (timeVal >= hits.tFront) {
           readoutDesync.innerHTML = 'Desynchronization: Rear hit first; Front hit <strong>Δt = ' + deltaT.toFixed(2) + ' s later!</strong>';
         } else if (timeVal >= hits.tRear) {
-          readoutRear.innerHTML += ' <span style="color:#eab308;">★ FLASHED!</span>';
+          readoutRear.innerHTML += ' <span class="text-photon">★ FLASHED!</span>';
           readoutDesync.innerHTML = 'Rear Beacon already struck! Front beacon still retreating ahead of light...';
         } else {
           readoutDesync.innerHTML = 'Light traveling at invariant speed c relative to track...';

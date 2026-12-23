@@ -10,61 +10,39 @@
   // 1. Theme Color Provider & Canvas Utilities (Monograph Theme)
   // ==========================================================================
   function getThemeColors() {
-    var isDark = document.documentElement.getAttribute('data-theme') === 'dark' ||
-      (!document.documentElement.getAttribute('data-theme') &&
+    var root = document.documentElement;
+    var isDark = root.getAttribute('data-theme') === 'dark' ||
+      (!root.getAttribute('data-theme') &&
         window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-
-    if (!isDark) {
-      // Monograph Light (Warm Natural Parchment)
-      return {
-        isLight: true,
-        style: 'monograph',
-        gridLine: 'rgba(24, 25, 27, 0.06)',
-        axisLine: '#18191b',        // Archival ink
-        axisArrow: '#18191b',
-        axisLabel: '#18191b',
-        constraintArc: '#d1cac0',   // Warm parchment arc
-        timeColor: '#1d4ed8',       // Deep Academic Cobalt
-        timeColorSubtle: 'rgba(29, 78, 216, 0.12)',
-        spaceColor: '#c2410c',      // Terracotta Rust
-        spaceColorSubtle: 'rgba(194, 65, 12, 0.12)',
-        invariantColor: '#6d28d9',  // Royal Amethyst
-        photonColor: '#b45309',     // Amber
-        dangerColor: '#b91c1c',     // Crimson
-        subtleText: '#646872',
-        dotCenter: '#ffffff',
-        pillBg: 'rgba(255, 255, 255, 0.96)',
-        pillBorder: '#e5e0d5',
-        pillText: '#18191b',
-        muonAtmosphereTop: 'rgba(29, 78, 216, 0.05)',
-        muonAtmosphereBottom: 'rgba(29, 78, 216, 0.16)'
-      };
-    } else {
-      // Monograph Dark (Scholarly Dark Archive)
-      return {
-        isLight: false,
-        style: 'monograph',
-        gridLine: 'rgba(232, 228, 218, 0.06)',
-        axisLine: '#d4cebf',        // Soft aged bone
-        axisArrow: '#f4f1ea',
-        axisLabel: '#f4f1ea',
-        constraintArc: 'rgba(232, 228, 218, 0.2)',
-        timeColor: '#60a5fa',       // Soft Archival Blue
-        timeColorSubtle: 'rgba(96, 165, 250, 0.2)',
-        spaceColor: '#fb923c',      // Warm Ochre-Coral
-        spaceColorSubtle: 'rgba(251, 146, 60, 0.2)',
-        invariantColor: '#c084fc',  // Muted Violet
-        photonColor: '#fbbf24',     // Aged Gold
-        dangerColor: '#f87171',
-        subtleText: '#9e998e',
-        dotCenter: '#ffffff',
-        pillBg: 'rgba(28, 26, 23, 0.95)',
-        pillBorder: 'rgba(232, 228, 218, 0.15)',
-        pillText: '#f4f1ea',
-        muonAtmosphereTop: 'rgba(96, 165, 250, 0.06)',
-        muonAtmosphereBottom: 'rgba(96, 165, 250, 0.22)'
-      };
+    var cs = window.getComputedStyle(root);
+    function tok(name) {
+      return cs.getPropertyValue(name).trim();
     }
+
+    return {
+      isLight: !isDark,
+      style: 'monograph',
+      gridLine: tok('--canvas-grid'),
+      axisLine: tok('--canvas-axis'),
+      axisArrow: tok('--canvas-axis-arrow'),
+      axisLabel: tok('--canvas-axis-label'),
+      constraintArc: tok('--canvas-constraint-arc'),
+      timeColor: tok('--color-time'),
+      timeColorSubtle: tok('--canvas-time-subtle'),
+      spaceColor: tok('--color-space'),
+      spaceColorSubtle: tok('--canvas-space-subtle'),
+      invariantColor: tok('--color-invariant'),
+      photonColor: tok('--color-photon'),
+      emeraldColor: tok('--color-emerald'),
+      dangerColor: tok('--color-danger'),
+      subtleText: tok('--text-muted'),
+      dotCenter: tok('--canvas-dot-center'),
+      pillBg: tok('--canvas-pill-bg'),
+      pillBorder: tok('--canvas-pill-border'),
+      pillText: tok('--canvas-pill-text'),
+      muonAtmosphereTop: tok('--canvas-muon-top'),
+      muonAtmosphereBottom: tok('--canvas-muon-bottom')
+    };
   }
 
   function invalidateCanvasCaches() {
@@ -272,7 +250,7 @@
     ctx.arc(x, y, radius, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = getThemeColors().dotCenter;
     ctx.beginPath();
     ctx.arc(x, y, radius * 0.45, 0, Math.PI * 2);
     ctx.fill();
@@ -1027,7 +1005,7 @@
     tabBtn.setAttribute('title', 'Browse all series and essays');
     tabBtn.innerHTML =
       '<span class="article-nav-tab-icon">' +
-        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+        '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
           '<line x1="3" y1="12" x2="21" y2="12"></line>' +
           '<line x1="3" y1="6" x2="21" y2="6"></line>' +
           '<line x1="3" y1="18" x2="21" y2="18"></line>' +
@@ -1051,19 +1029,22 @@
       var item = SERIES_ARTICLES[i];
       if (item.seriesName !== lastSeries) {
         lastSeries = item.seriesName;
-        listHtml += '<li class="drawer-group-divider" style="list-style:none; padding: 0.75rem 0.25rem 0.35rem; font-family:var(--font-mono); font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted);">' + item.seriesName + '</li>';
+        listHtml += '<li class="drawer-group-divider">' + item.seriesName + '</li>';
       }
 
       var isLive = item.status === 'live';
       var isActive = isLive && ((currentFile === item.filename) || (i === 0 && currentFile === ''));
       var activeClass = isActive ? ' is-active' : (isLive ? '' : ' is-coming-soon');
       var itemHref = isLive ? (postPrefix + item.filename) : '#';
+      var badgeClass = 'drawer-part-badge' +
+        (item.seriesId === 'entropy' ? ' is-entropy' :
+          (item.seriesId === 'timeseries' ? ' is-timeseries' : ''));
 
       listHtml +=
-        '<li class="drawer-article-item' + activeClass + '" style="' + (isLive ? '' : 'opacity:0.65;') + '">' +
+        '<li class="drawer-article-item' + activeClass + '">' +
           '<a href="' + itemHref + '" class="drawer-article-link"' + (isActive ? ' aria-current="page"' : '') + (isLive ? '' : ' onclick="return false;"') + '>' +
             '<div class="drawer-article-meta">' +
-              '<span class="drawer-part-badge" style="' + (item.seriesId === 'entropy' ? 'color:var(--color-emerald);' : '') + '">Part ' + item.partNumber + '</span>' +
+              '<span class="' + badgeClass + '">Part ' + item.partNumber + '</span>' +
               '<span class="drawer-time-tag">' + item.readTime + '</span>' +
             '</div>' +
             '<h4 class="drawer-article-title">' + item.title + '</h4>' +
@@ -1077,7 +1058,7 @@
       '<div class="drawer-header">' +
         '<div class="drawer-header-brand">' +
           '<a href="' + rootPrefix + 'index.html" class="drawer-brand-link">' +
-            '<span class="brand-badge" style="font-size:0.78rem;">IF</span>' +
+            '<span class="brand-badge">IF</span>' +
             '<div>' +
               '<div class="drawer-brand-title">INTUITION FIRST</div>' +
               '<div class="drawer-brand-sub">Explorable Science & Math</div>' +
@@ -1085,7 +1066,7 @@
           '</a>' +
         '</div>' +
         '<button class="drawer-close-btn" aria-label="Close navigation" title="Close">' +
-          '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+          '<svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
             '<line x1="18" y1="6" x2="6" y2="18"></line>' +
             '<line x1="6" y1="6" x2="18" y2="18"></line>' +
           '</svg>' +
@@ -1094,15 +1075,15 @@
       '<div class="drawer-scroll-body">' +
         '<div class="drawer-section-heading">' +
           '<span>Table of Contents</span>' +
-          '<span class="drawer-count">2 Series</span>' +
+          '<span class="drawer-count">3 Series</span>' +
         '</div>' +
-        '<ol class="drawer-articles-list" style="padding-left:0; list-style:none;">' +
+        '<ol class="drawer-articles-list">' +
           listHtml +
         '</ol>' +
       '</div>' +
       '<div class="drawer-footer">' +
         '<a href="' + rootPrefix + 'index.html" class="drawer-footer-link">' +
-          '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+          '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
             '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>' +
             '<polyline points="9 22 9 12 15 12 15 22"></polyline>' +
           '</svg>' +
