@@ -67,9 +67,7 @@ body {
 .font-bold { font-weight: var(--weight-bold); }
 .text-mono { font-family: var(--font-mono); }
 .text-ui { font-size: var(--text-ui); }
-.text-caption { font-size: var(--text-caption); }
 .text-micro { font-size: var(--text-micro); }
-.text-uppercase { text-transform: uppercase; }
 .flex-1 { flex: 1; }
 .flex-grow-md { flex: 1.2; }
 .flex-grow-lg { flex: 1.5; }
@@ -83,12 +81,6 @@ body {
 .w-quarter { width: 25%; }
 .is-hidden { display: none; }
 .is-disabled { opacity: var(--opacity-disabled); cursor: default; pointer-events: none; }
-
-.icon-xs {
-  width: var(--size-icon-xs);
-  height: var(--size-icon-xs);
-  flex-shrink: 0;
-}
 
 .icon-sm {
   width: var(--size-icon-sm);
@@ -210,26 +202,6 @@ body {
   color: var(--color-time);
 }
 
-.nav-link-btn {
-  background: none;
-  border: none;
-  padding: var(--space-0);
-  margin: var(--space-0);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1-5);
-  color: var(--text-secondary);
-  font-family: var(--font-sans);
-  font-size: var(--text-ui);
-  font-weight: var(--weight-semibold);
-  transition: color var(--duration-fast) var(--ease-standard);
-}
-
-.nav-link-btn:hover {
-  color: var(--color-time);
-}
-
 .nav-badge-count {
   display: inline-flex;
   align-items: center;
@@ -247,12 +219,6 @@ body {
 /* ==========================================================================
    Layout Containers
    ========================================================================== */
-.reading-container {
-  max-width: var(--container-reading);
-  margin: var(--space-0) auto;
-  padding: var(--space-14) var(--space-6) var(--space-24);
-}
-
 .wide-container {
   max-width: var(--container-wide);
   margin: var(--space-0) auto;
@@ -551,8 +517,7 @@ body {
   margin-bottom: var(--space-0);
 }
 
-.formula-card,
-.math-display-card {
+.formula-card {
   background: var(--bg-card);
   border: var(--border-thin) solid var(--border-subtle);
   border-left: var(--border-accent) solid var(--color-time);
@@ -566,13 +531,8 @@ body {
   overflow: hidden;
 }
 
-.formula-card:hover,
-.math-display-card:hover {
+.formula-card:hover {
   border-color: var(--border-medium);
-}
-
-.math-display-card {
-  border-left-color: var(--color-invariant);
 }
 
 .formula-card-header {
@@ -592,14 +552,8 @@ body {
   color: var(--color-time);
 }
 
-.math-display-card .formula-tag {
-  color: var(--color-invariant);
-}
-
 .formula-body,
-.formula-expression,
-.formula-card > div:first-child:not(.formula-note):not(.formula-card-header),
-.math-display-card > div:first-child:not(.formula-note):not(.formula-card-header) {
+.formula-card > div:first-child:not(.formula-note):not(.formula-card-header) {
   padding: var(--space-5) var(--space-6);
   font-family: var(--font-mono);
   font-size: var(--text-h4);
@@ -612,25 +566,20 @@ body {
   scrollbar-width: thin;
 }
 
-.formula-card-header + .formula-body,
-.formula-card-header + .formula-expression {
+.formula-card-header + .formula-body {
   padding-top: var(--space-1);
 }
 
-.formula-card strong,
-.math-display-card strong {
+.formula-card strong {
   color: var(--text-primary);
   font-weight: var(--weight-bold);
 }
 
-.math-display-card > div:first-child:not(.formula-note):not(.formula-card-header),
-.formula-card.text-center > div:first-child:not(.formula-note):not(.formula-card-header),
-.formula-expression.text-center {
+.formula-card.text-center > div:first-child:not(.formula-note):not(.formula-card-header) {
   text-align: center;
 }
 
-.formula-card .formula-note,
-.math-display-card .formula-note {
+.formula-card .formula-note {
   font-family: var(--font-sans);
   font-size: var(--text-body-sm);
   color: var(--text-secondary);
@@ -643,13 +592,11 @@ body {
   transition: background var(--duration-slow) var(--ease-standard);
 }
 
-.formula-card .formula-note strong,
-.math-display-card .formula-note strong {
+.formula-card .formula-note strong {
   color: var(--text-primary);
 }
 
-.formula-card .formula-note em,
-.math-display-card .formula-note em {
+.formula-card .formula-note em {
   color: var(--text-primary);
   font-style: italic;
 }
@@ -672,15 +619,6 @@ body {
 
 .interactive-artifact:hover {
   border-color: var(--border-medium);
-}
-
-@media (min-width: 840px) {
-  .reading-container .editorial-prose .interactive-artifact {
-    margin-left: auto;
-    margin-right: auto;
-    width: 100%;
-    max-width: var(--container-breakout);
-  }
 }
 
 .wide-reading-container .interactive-artifact {
@@ -742,10 +680,6 @@ body {
   transition: background var(--duration-slow) var(--ease-standard);
 }
 
-.canvas-viewport-flush {
-  padding: var(--space-0);
-}
-
 .canvas-viewport-tight {
   padding: var(--space-2);
 }
@@ -764,16 +698,6 @@ body {
   transition:
     background var(--duration-slow) var(--ease-standard),
     border-color var(--duration-slow) var(--ease-standard);
-}
-
-.canvas-viewport canvas.canvas-compact {
-  height: var(--canvas-height-compact);
-  display: block;
-  margin: var(--space-0) auto;
-}
-
-.canvas-viewport canvas.canvas-tall {
-  height: var(--canvas-height-tall);
 }
 
 .canvas-viewport canvas.canvas-xl {
@@ -1167,10 +1091,6 @@ body {
   gap: var(--space-4);
 }
 
-.control-grid-2.align-center {
-  align-items: center;
-}
-
 .control-item {
   display: flex;
   flex-direction: column;
@@ -1339,10 +1259,6 @@ body {
   gap: var(--space-3);
 }
 
-.toolbar-actions-spaced {
-  margin-top: var(--space-2-5);
-}
-
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -1393,36 +1309,6 @@ body {
 .btn-compact {
   padding: var(--space-1) var(--space-2-5);
   font-size: var(--text-caption);
-}
-
-.btn-full {
-  width: 100%;
-  justify-content: center;
-  margin-top: var(--space-1);
-}
-
-.btn-flex {
-  flex: 1;
-  justify-content: center;
-}
-
-.btn-hero-read {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1-5);
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-full);
-  background: var(--text-primary);
-  color: var(--bg-card);
-  font-weight: var(--weight-semibold);
-  font-size: var(--text-ui);
-  text-decoration: none;
-  transition: all var(--duration-fast) var(--ease-standard);
-}
-
-.btn-hero-read:hover {
-  opacity: var(--opacity-subtle);
-  transform: translateY(calc(-1 * var(--lift-sm)));
 }
 
 /* Math Badges */
@@ -1546,10 +1432,6 @@ body {
   font-weight: var(--weight-bold);
   letter-spacing: var(--tracking-widest);
   text-transform: uppercase;
-}
-
-.series-group-sep {
-  color: var(--text-faint);
 }
 
 .series-group-sub {
@@ -1741,15 +1623,6 @@ body {
   background: var(--color-time);
 }
 
-.series-theme-relativity .series-card-invariant .card-num,
-.series-theme-relativity .series-card-invariant .card-cta {
-  color: var(--color-invariant);
-}
-
-.series-theme-relativity .series-card-planned .card-num {
-  color: var(--text-faint);
-}
-
 /* Series 2 Palette: Information & Entropy */
 .series-theme-entropy .series-group-tag,
 .series-theme-entropy .card-num,
@@ -1768,26 +1641,6 @@ body {
 .series-theme-entropy .card-tag.accent-entropy {
   color: var(--color-emerald);
   border-color: var(--color-emerald-border);
-}
-
-/* Series 3 Palette: Time Series & Stochastic Systems */
-.series-theme-timeseries .series-group-tag,
-.series-theme-timeseries .card-num,
-.series-theme-timeseries .card-cta {
-  color: var(--color-space);
-}
-
-.series-theme-timeseries .series-card:hover {
-  border-color: var(--color-space-hover-border);
-}
-
-.series-theme-timeseries .series-card::before {
-  background: var(--color-space);
-}
-
-.series-theme-timeseries .card-tag.accent-timeseries {
-  color: var(--color-space);
-  border-color: var(--color-space-border);
 }
 
 .card-status-badge {
@@ -2095,12 +1948,6 @@ body {
   font-size: var(--text-body-sm);
 }
 
-.pager-link-accent {
-  color: var(--color-time);
-  font-weight: var(--weight-semibold);
-  font-size: var(--text-body-sm);
-}
-
 .series-pager .btn-primary,
 .series-pager .btn-secondary {
   padding: var(--space-2-5) var(--space-5);
@@ -2284,38 +2131,7 @@ body {
   border: none;
 }
 
-/* Telemetry Row */
-.telemetry-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(var(--grid-telemetry-min), 1fr));
-  gap: var(--space-3);
-  padding: var(--space-3-5) var(--space-5);
-  background: var(--bg-card-subtle);
-  border-top: var(--border-thin) solid var(--border-subtle);
-}
-
-.telemetry-item {
-  font-family: var(--font-mono);
-  font-size: var(--text-caption);
-}
-
-.telemetry-item .label {
-  color: var(--text-muted);
-  font-size: var(--text-micro);
-  margin-bottom: var(--space-1);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-wide);
-}
-
-.telemetry-item .value {
-  color: var(--text-primary);
-  font-weight: var(--weight-bold);
-  font-size: var(--text-h4);
-  font-variant-numeric: tabular-nums;
-}
-
 /* Multi-Panel & 2×2 Comparative Grids */
-.multi-panel-grid,
 .synthesis-grid,
 .expanding-circles-grid {
   display: grid;
@@ -2854,7 +2670,6 @@ body.drawer-open-lock {
 }
 
 .drawer-part-badge.is-entropy { color: var(--color-emerald); }
-.drawer-part-badge.is-timeseries { color: var(--color-space); }
 
 .drawer-time-tag {
   font-family: var(--font-mono);
@@ -3155,7 +2970,6 @@ body.drawer-open-lock {
 }
 
 @media (max-width: 720px) {
-  .multi-panel-grid,
   .synthesis-grid,
   .expanding-circles-grid {
     grid-template-columns: 1fr;
@@ -3177,8 +2991,7 @@ body.drawer-open-lock {
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .brand-tag,
-  .nav-link-secondary {
+  .brand-tag {
     display: none;
   }
   .nav-links {
@@ -3186,7 +2999,6 @@ body.drawer-open-lock {
   }
 
   /* Page Layout Containers */
-  .reading-container,
   .wide-reading-container {
     padding: var(--space-6) var(--space-4) var(--space-14);
   }
@@ -3259,8 +3071,7 @@ body.drawer-open-lock {
     margin: var(--space-6) var(--space-0);
     border-radius: var(--space-0) var(--radius-lg) var(--radius-lg) var(--space-0);
   }
-  .formula-card,
-  .math-display-card {
+  .formula-card {
     margin: var(--space-5) var(--space-0);
     border-radius: var(--radius-lg);
   }
@@ -3268,13 +3079,10 @@ body.drawer-open-lock {
     padding: var(--space-2-5) var(--space-4) var(--space-1) var(--space-4);
   }
   .formula-body,
-  .formula-expression,
-  .formula-card > div:first-child:not(.formula-note):not(.formula-card-header),
-  .math-display-card > div:first-child:not(.formula-note):not(.formula-card-header) {
+  .formula-card > div:first-child:not(.formula-note):not(.formula-card-header) {
     padding: var(--space-3-5) var(--space-4);
   }
-  .formula-card .formula-note,
-  .math-display-card .formula-note {
+  .formula-card .formula-note {
     padding: var(--space-3) var(--space-4);
   }
   .series-pager {
@@ -3408,7 +3216,6 @@ body.drawer-open-lock {
   .nav-links {
     gap: var(--space-2);
   }
-  .reading-container,
   .wide-container,
   .wide-reading-container {
     padding-left: var(--space-3);

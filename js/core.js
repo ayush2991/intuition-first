@@ -1021,6 +1021,15 @@
     drawer.setAttribute('aria-label', 'Series Navigation');
     drawer.setAttribute('aria-hidden', 'true');
 
+    var seenSeries = {};
+    var seriesCount = 0;
+    for (var s = 0; s < SERIES_ARTICLES.length; s++) {
+      if (!seenSeries[SERIES_ARTICLES[s].seriesId]) {
+        seenSeries[SERIES_ARTICLES[s].seriesId] = true;
+        seriesCount++;
+      }
+    }
+
     // Build articles list HTML grouped by series
     var listHtml = '';
     var lastSeries = '';
@@ -1037,8 +1046,7 @@
       var activeClass = isActive ? ' is-active' : (isLive ? '' : ' is-coming-soon');
       var itemHref = isLive ? (postPrefix + item.filename) : '#';
       var badgeClass = 'drawer-part-badge' +
-        (item.seriesId === 'entropy' ? ' is-entropy' :
-          (item.seriesId === 'timeseries' ? ' is-timeseries' : ''));
+        (item.seriesId === 'entropy' ? ' is-entropy' : '');
 
       listHtml +=
         '<li class="drawer-article-item' + activeClass + '">' +
@@ -1075,7 +1083,7 @@
       '<div class="drawer-scroll-body">' +
         '<div class="drawer-section-heading">' +
           '<span>Table of Contents</span>' +
-          '<span class="drawer-count">3 Series</span>' +
+          '<span class="drawer-count">' + seriesCount + ' Series</span>' +
         '</div>' +
         '<ol class="drawer-articles-list">' +
           listHtml +
